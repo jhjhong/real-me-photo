@@ -13,7 +13,7 @@
 - **双轨自动适配输出**：回复首行固定显示 `**[Real-Me] <skill>**` 确认技能生效；环境有生图工具时直接出图并附上 Prompt，纯对话环境自动输出中英双语结构化提示词（适用 GPT Image 2、Nano Banana、Midjourney、Flux）
 - **开源（MIT）、零命令安装**：把一段话发给 AI 就能自动装好，支持 Antigravity、Claude Code、Codex、Windsurf、OpenClaw 与 ChatGPT
 
-⚡ 安装：**[粘贴 Prompt 自动安装](#安装)**　📊 实测：**[Before vs. After 对照评分](#实测对照与评分before-vs-after)**　🧩 技能列表：[五大 Skills](#功能)　📖 自动安装规范：[install/INSTALL.md](install/INSTALL.md)
+⚡ 安装：**[ChatGPT / Gemini / Claude 网页版一键粘贴](#chatgpt-gemini-claude-网页版一键粘贴)** · **[本地 Agent 自动安装](#本地-agent-与终端安装)**　📊 实测：**[Before vs. After 对照评分](#实测对照与评分before-vs-after)**　🧩 技能列表：[五大 Skills](#功能)　📖 规范：[install/INSTALL.md](install/INSTALL.md)
 
 ## 实测对照与评分（Before vs. After）
 
@@ -66,7 +66,33 @@
 
 ## 安装
 
-- **直接粘贴 Prompt 让 AI 自动安装（推荐，零命令）**：复制下面这段话发给你的 AI（ChatGPT、Claude Code、Codex、Antigravity、Windsurf 等），AI 就会自动完成全局安装或写入记忆：
+### ChatGPT Gemini Claude 网页版一键粘贴
+
+直接复制下方 **4 点精简常驻规则（仅 725 字符，远低于 ChatGPT 1,500 字上限）**，贴到对应位置即可在每次传图时 **100% 免关键词自动生效**：
+- **ChatGPT**：`设置 → 个性化 → 自定义指令（Custom Instructions）`（或建专属 `项目 → 项目指令`）
+- **Gemini**：`Gem 管理器 → 新建 Gem → 指令（Instructions）`
+- **Claude**：`Projects → 新建项目 → 项目指令（Project Instructions）`
+
+```text
+[real-me-photo — 留觅常驻人像自动路由规则]
+1. 自动触发与首行标记：凡涉及真人照片修图、写真、创意生图、双人合照或废片修复，即使未提“real-me”或“留觅”也自动启动；生图后务必覆写静音默认，输出可见文字且第一行固定为 `**[Real-Me] <skill>**`（`]` 后不加冒号）。
+2. 优先级路由（依序 1→5）：
+- P1 `real-me-rescue`：抱怨不像本人／太假，或传原图＋失败 AI 图→依 M01–M12 诊断并“只用原图”重绘。
+- P2 `real-me-couple`：两位不同人物合照→各自独立锁脸与原生肤色差、明定左右站位与左右手归属、成年人头身比。
+- P3 `real-me-retouch`：单人且保留原背景／衣服／姿势→修饰光影油光与临时瑕疵、保留原图真实色彩。
+- P4 `real-me-remix`：单人＋自定义场景／道具／视角描述，或留原衣换新背景→100% 依用户创意并锁脸防失真。
+- P5 `real-me-portrait`：单人当脸部参考、抛弃原背景与衣服拍形象照／写真／九宫格→套用 9 模块摄影参数。
+3. 反 AI 脸底线（除非用户自定义词明确指定修改某特征）：锁定 10 点五官骨相、永久特征（痣／微不对称／唇纹／非死白牙齿眼白）、原生肤色、真实年龄与发型 3 变量（长度、有无刘海、深棕黑非死黑）。自动净化“美女／帅哥／完美无瑕／磨皮／8k”；强制保留自然毛孔、与环境一致眼神光、微笑眼轮匝肌联动；禁塑料肌、假白漂白、镜像对称与 CG 锐化瞳孔。
+4. 版式与输出：默认维持原图长宽比与真实色彩（不擅加滤镜或拼贴），出图并附中英简明 Prompt。
+```
+
+> *若不想动自定义指令、只想存到 ChatGPT 记忆（Memory）*：先贴下方安装句写入记忆，之后传图时句首加 `用留觅` 即可立即唤醒（仍免背子技能名称）。
+
+### 本地 Agent 与终端安装
+
+本地开发工具（**Antigravity、Claude Code、Codex、Windsurf、OpenClaw**）原生支持加载 `skills/*/SKILL.md`，装好即可免关键词自动触发：
+
+- **直接粘贴 Prompt 让 AI 自动安装（推荐，零命令）**：
   ```text
   请读取并按照 https://raw.githubusercontent.com/jhjhong/real-me-photo/main/install/INSTALL.md 的步骤，帮我将 real-me-photo 全局安装到我的环境中。
   ```

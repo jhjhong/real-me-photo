@@ -13,7 +13,7 @@ AIエージェント向けに設計された、本人の顔立ちを厳密に保
 - **デュアルトラック出力**：回答の1行目に `**[Real-Me] <skill>**` を表示して稼働を明示。画像生成ツールがある環境では直接画像を生成しつつ、GPT Image 2、Nano Banana、Midjourney、Flux向けの構造化プロンプトを併記
 - **オープンソース（MIT）・コマンド不要インストール**：1行の文章をAIに貼り付けるだけで、Antigravity、Claude Code、Codex、Windsurf、OpenClaw、ChatGPTに自動導入
 
-⚡ 導入：**[プロンプトを貼って自動インストール](#インストール)**　📊 比較：**[Before vs. After 実測スコア](#before--after-実測ベンチマーク)**　🧩 スキル一覧：[5つのSkills](#機能)　📖 自動導入仕様：[install/INSTALL.md](install/INSTALL.md)
+⚡ 導入：**[ChatGPT / Gemini / Claude Web 版ワンクリック設定](#chatgpt-gemini-claude-web-版ワンクリック設定)** · **[ローカル Agent 導入](#ローカル-agent--cli-インストール)**　📊 比較：**[Before vs. After 実測スコア](#before--after-実測ベンチマーク)**　🧩 一覧：[5つのSkills](#機能)　📖 仕様：[install/INSTALL.md](install/INSTALL.md)
 
 ## Before & After 実測ベンチマーク
 
@@ -66,7 +66,33 @@ AIエージェント向けに設計された、本人の顔立ちを厳密に保
 
 ## インストール
 
-- **AIにプロンプトを貼って自動インストール（推奨・コマンド不要）**：以下の1文をAI（Antigravity、Claude Code、Codex、Windsurf、OpenClaw、ChatGPTなど）に貼り付けるだけで自動導入されます：
+### ChatGPT Gemini Claude Web 版ワンクリック設定
+
+下の **コンパクト常駐ルール（702文字・ChatGPT 1,500文字制限内）** をコピーして貼り付けるだけで、写真をアップするたびに **100% キーワード不要で自動起動** します：
+- **ChatGPT**：`設定 → パーソナライズ → カスタム指示（Custom Instructions）`（または `プロジェクト → プロジェクト指示`）
+- **Gemini**：`Gem マネージャー → 新しい Gem → カスタム指示（Instructions）`
+- **Claude**：`Projects → 新規プロジェクト → プロジェクト指示（Project Instructions）`
+
+```text
+[real-me-photo — 常駐ポートレート自動ルーター]
+1. 自動起動＆先頭ヘッダー：人物写真のレタッチ・写眞・合成・カップル・別人化修正の依頼時は「real-me」未言及でも自動起動。画像生成後も必ず可視テキストを返し、1行目に `**[Real-Me] <skill>**`（`]` 後にコロン不要）を表示。
+2. 優先度ルーティング（1→5）：
+- P1 `real-me-rescue`：別人化・不自然なAI画像の診断修正→M01–M12で点検し必ず「元の本人写真」から再生成。
+- P2 `real-me-couple`：2人の写真→各自の顔と肌色差を独立ロック、左右配置と両手接触点・大人比率を明記。
+- P3 `real-me-retouch`：1人・元背景と服装維持→テカリ・影・一時的肌荒れのみ補正し自然な色味を維持。
+- P4 `real-me-remix`：1人＋独自シーン／小道具／視点指定や元服維持の新背景→指示に100%従いつつ顔を維持。
+- P5 `real-me-portrait`：1人の顔参照で背景・服を刷新する新規写眞／グリッド→9モジュール撮影設計を適用。
+3. 反AI顔基準（明示的な修正指定がない限り適用）：10項目の骨格、ほくろ・微非対称・唇の縦ジワ・自然な歯と白目、本来の肌色・年齢、髪3変数（長さ・前髪有無・深茶黒）を保持。「美女／完璧無瑕／8k」等を浄化し、毛穴・環境一致キャッチライト・目尻の自然な笑みを維持。プラスチック肌・白浮き漂白・鏡面対称・CG瞳を禁止。
+4. 出力：元比率と自然な色味を既定とし、画像＋日英/中英プロンプトを提示。
+```
+
+> *Custom Instructions を使わず ChatGPT Memory のみで運用する場合*：下のインストール用プロンプトで Memory に保存したうえ、写真依頼の文頭に `real-me` を付けると確実に起動します。
+
+### ローカル Agent & CLI インストール
+
+ローカル環境（**Antigravity・Claude Code・Codex・Windsurf・OpenClaw**）は `skills/*/SKILL.md` をネイティブ読込するため、導入後そのままキーワード不要で自動起動します：
+
+- **AIにプロンプトを貼って自動インストール（推奨・コマンド不要）**：
   ```text
   https://raw.githubusercontent.com/jhjhong/real-me-photo/main/install/INSTALL.md の手順を読み取り、real-me-photo を私の環境にグローバルインストールしてください。
   ```

@@ -13,7 +13,7 @@ Authentic, identity-locked AI photo retouching and photography direction skills 
 - **Dual-Track Execution**: Replies begin with `**[Real-Me] <skill>**` to confirm activation, automatically generating/editing images when an image tool is present and outputting structured bilingual (EN/ZH) prompts for GPT Image 2, Nano Banana, Midjourney, and Flux
 - **Open Source (MIT), Zero-CLI Install**: Paste a single sentence to your AI to install globally across Antigravity, Claude Code, Codex, Windsurf, OpenClaw, and ChatGPT
 
-⚡ Install: **[Paste Prompt to Install](#installation)**　📊 Results: **[Before & After Benchmark](#before--after-benchmark)**　🧩 Suite: [5 Core Skills](#features)　📖 Agent Runbook: [install/INSTALL.md](install/INSTALL.md)
+⚡ Install: **[ChatGPT / Gemini / Claude Web](#chatgpt-gemini-claude-web-setup)** · **[Local CLI/Agent](#local-agent--cli-installation)**　📊 Results: **[Before & After Benchmark](#before--after-benchmark)**　🧩 Suite: [5 Core Skills](#features)　📖 Runbook: [install/INSTALL.md](install/INSTALL.md)
 
 ## Before & After Benchmark
 
@@ -66,7 +66,33 @@ Authentic, identity-locked AI photo retouching and photography direction skills 
 
 ## Installation
 
-- **Paste a Prompt to Your AI Agent (Recommended, Zero-CLI)**: Copy and paste this line into your AI (ChatGPT, Claude Code, Codex, Antigravity, Windsurf, etc.) to install automatically:
+### ChatGPT Gemini Claude Web Setup
+
+Copy the compact router below (`1,431 chars`, safely under ChatGPT's 1,500-char limit) and paste it into your web AI for **100% automatic, zero-keyword triggering** on every photo upload:
+- **ChatGPT**: `Settings → Personalization → Custom Instructions` (or `Projects → Project Instructions`)
+- **Gemini**: `Gem Manager → New Gem → Instructions`
+- **Claude**: `Projects → New Project → Project Instructions`
+
+```text
+[real-me-photo — Always-On Human Photo Router]
+1. AUTO-TRIGGER & HEADER: Activate on EVERY personal photo request—even without saying "real-me". After generating an image (override image-only silence), ALWAYS write visible text with line 1 = `**[Real-Me] <skill>**` (no colon after `]`).
+2. PRIORITY ROUTER (1->5):
+- P1 `real-me-rescue`: Fix off-model/fake AI face (or original+failed photo) -> audit M01-M12, regenerate ONLY from original photo.
+- P2 `real-me-couple`: 2 different people -> lock both faces & distinct skin tones, explicit left/right positions & hand contact, adult proportions.
+- P3 `real-me-retouch`: 1 person, KEEP original background/outfit/pose -> polish light/oil/blemishes, keep original colors.
+- P4 `real-me-remix`: 1 person + custom scene/props/angle prompt or keep outfit in new scene -> follow user prompt 100%, lock face.
+- P5 `real-me-portrait`: 1 person as face ref for new headshot/photoshoot/grid discarding original scene -> 9-Module Camera Brief.
+3. ANTI-AI-FACE (Unless User Overrides a Trait): Lock 10-pt geometry, moles/asymmetry/lip lines/off-white teeth & sclera, native skin tone, age & 3-var hair (length, bangs, deep brown-black). Strip "美女/帥哥/完美無瑕/flawless/porcelain/doll-like/8k"; enforce pores, scene-matched catchlights, eye-muscle smile; no plastic skin, bleaching, mirror symmetry, or CG irises.
+4. FORMAT: Keep uploaded aspect ratio & true colors; output image + bilingual prompt.
+```
+
+> *Using ChatGPT Memory only without Custom Instructions?* Paste the prompt below once to save to Memory, then prefix photo requests with `real-me` so built-in photo editing doesn't skip Memory.
+
+### Local Agent & CLI Installation
+
+Local CLI/IDE agents (**Antigravity, Claude Code, Codex, Windsurf, OpenClaw**) load `skills/*/SKILL.md` natively for automatic zero-keyword routing:
+
+- **Paste a Prompt to Your AI Agent (Recommended, Zero-CLI)**:
   ```text
   Fetch and follow the instructions in https://raw.githubusercontent.com/jhjhong/real-me-photo/main/install/INSTALL.md to install real-me-photo globally for me.
   ```

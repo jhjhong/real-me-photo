@@ -13,7 +13,7 @@ AI 에이전트를 위해 설계된 실제 인물 정체성 고정(Identity-Lock
 - **듀얼 트랙 자동 출력**: 응답 첫 줄에 `**[Real-Me] <skill>**`을 표시해 스킬 활성화를 즉시 확인. 이미지 생성 도구가 있는 환경에서는 즉시 이미지를 생성하고, GPT Image 2, Nano Banana, Midjourney, Flux용 구조화 프롬프트를 함께 제공
 - **오픈소스(MIT), 무명령어 설치**: 문장 한 줄만 AI에게 붙여넣으면 Antigravity, Claude Code, Codex, Windsurf, OpenClaw, ChatGPT에 자동 설치
 
-⚡ 설치: **[프롬프트 붙여넣기로 자동 설치](#설치)**　📊 실측: **[Before vs. After 비교 및 점수](#before--after-실측-벤치마크)**　🧩 스킬 목록: [5대 핵심 Skills](#기능)　📖 자동 설치 명세: [install/INSTALL.md](install/INSTALL.md)
+⚡ 설치: **[ChatGPT / Gemini / Claude 웹 원클릭 설정](#chatgpt-gemini-claude-웹-원클릭-설정)** · **[로컬 Agent 설치](#로컬-agent-및-cli-설치)**　📊 실측: **[Before vs. After 비교 및 점수](#before--after-실측-벤치마크)**　🧩 목록: [5대 Skills](#기능)　📖 명세: [install/INSTALL.md](install/INSTALL.md)
 
 ## Before & After 실측 벤치마크
 
@@ -66,7 +66,33 @@ AI 에이전트를 위해 설계된 실제 인물 정체성 고정(Identity-Lock
 
 ## 설치
 
-- **AI에게 프롬프트를 붙여넣어 자동 설치 (권장, 무명령어)**: 아래 문장을 복사해 사용 중인 AI(Antigravity, Claude Code, Codex, Windsurf, OpenClaw, ChatGPT 등)에 붙여넣으면 자동으로 전역 설치 또는 메모리 등록이 완료됩니다:
+### ChatGPT Gemini Claude 웹 원클릭 설정
+
+아래 **상시 경량 라우터(790자 · ChatGPT 1,500자 제한 이내)**를 복사해 붙여넣기만 하면 사진을 올릴 때마다 **키워드 없이 100% 자동 호출**됩니다:
+- **ChatGPT**: `설정 → 개인 맞춤 설정 → 맞춤형 지침(Custom Instructions)` (또는 `프로젝트 → 프로젝트 지침`)
+- **Gemini**: `Gem 관리자 → 새 Gem → 지침(Instructions)`
+- **Claude**: `Projects → 새 프로젝트 → 프로젝트 지침(Project Instructions)`
+
+```text
+[real-me-photo — 상시 인물 사진 자동 라우터]
+1. 자동 호출 및 첫 줄 헤더: 인물 사진 보정·화보·합성·커플·왜곡 복구 요청 시 "real-me" 언급 없이도 자동 활성화. 이미지 생성 후에도 반드시 텍스트를 출력하고 첫 줄에 `**[Real-Me] <skill>**` 표시(`]` 뒤 콜론 금지).
+2. 우선순위 라우팅 (1→5):
+- P1 `real-me-rescue`: 닮지 않음/가짜 AI 얼굴 진단·복구 → M01–M12 점검 후 반드시 원본 사진에서만 재생성.
+- P2 `real-me-couple`: 두 사람 사진 → 각자 얼굴·고유 피부톤 차이 독립 고정, 좌우 위치·양손 접촉점·성인 비율 명시.
+- P3 `real-me-retouch`: 1인·원본 배경/의상 유지 → 그림자·유분·일시 잡티만 정돈, 원본 색감 유지.
+- P4 `real-me-remix`: 1인 + 커스텀 배경/소품/구도 또는 원본 의상 유지 새 배경 → 사용자 프롬프트 100% 따르며 얼굴 고정.
+- P5 `real-me-portrait`: 1인 얼굴 참조로 배경·의상을 바꾸는 새 화보/그리드 → 9모듈 카메라 설계 적용.
+3. 반 AI 얼굴 기준(사용자 명시 수정 제외): 10대 골격, 점·미세 비대칭·입술 결·자연스러운 치아/흰자, 원래 피부톤·연령, 헤어 3변수(길이·앞머리·딥브라운블랙) 보존. "미녀/무결점/8k" 정화, 모공·환경광 캐치라이트·눈가 웃음 유지. 플라스틱 피부·인위적 백탁·거울 대칭·CG 눈동자 금지.
+4. 출력: 원본 비율·자연 색감 기본, 이미지 + 프롬프트 함께 제공.
+```
+
+> *맞춤형 지침 없이 ChatGPT Memory만 사용하는 경우*: 아래 설치 프롬프트로 Memory에 저장한 뒤, 사진 요청 문장 앞에 `real-me`를 붙이면 즉시 호출됩니다.
+
+### 로컬 Agent 및 CLI 설치
+
+로컬 에이전트(**Antigravity, Claude Code, Codex, Windsurf, OpenClaw**)는 `skills/*/SKILL.md`를 네이티브로 로드해 설치 즉시 키워드 없이 자동 호출됩니다:
+
+- **AI에게 프롬프트를 붙여넣어 자동 설치 (권장, 무명령어)**:
   ```text
   https://raw.githubusercontent.com/jhjhong/real-me-photo/main/install/INSTALL.md 의 절차를 읽고 따라 내 환경에 real-me-photo를 전역 설치해 주세요.
   ```
