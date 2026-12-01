@@ -51,34 +51,39 @@ Copy `skills/real-me-retouch`, `skills/real-me-portrait`, `skills/real-me-remix`
 
 If you are running in a web or mobile chat environment (such as **ChatGPT**) where you cannot write files to `~/.gemini` or `~/.claude` on the user's local disk:
 
-1. **Save to Long-Term Memory (If Memory Tool / `bio` Is Available)**:
-   Immediately store the **Real-Me 5-Skill Core Rules** below into your persistent memory so they apply across future conversations.
+1. **Save the Compact Always-On Router to Long-Term Memory (If Memory Tool / `bio` Is Available)**:
+   - **CRITICAL (Prevent Memory Compression Loss)**: Do NOT summarize `real-me-photo` into a vague one-liner like *"user uses real-me-photo for retouching"*. Store the **exact compact Always-On Trigger & Priority 1→5 Routing rules** below into persistent memory so you **automatically** activate on EVERY future human-photo request even when the user never mentions `"real-me"` or any skill name!
 2. **Activate in Current Session & On-Demand URL Fetching**:
-   Keep the core rules active in this conversation. Whenever the user triggers a specific skill and you need detailed reference tables, fetch the corresponding raw markdown file on demand:
-   - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-retouch/SKILL.md`
-   - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-portrait/SKILL.md`
-   - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-remix/SKILL.md`
-   - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-couple/SKILL.md`
-   - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-rescue/SKILL.md`
+   - Keep the rules active immediately in this conversation. Whenever a human-photo task triggers a specific skill and you need detailed reference tables, fetch the corresponding raw markdown file on demand:
+     - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-retouch/SKILL.md`
+     - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-portrait/SKILL.md`
+     - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-remix/SKILL.md`
+     - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-couple/SKILL.md`
+     - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-rescue/SKILL.md`
 
-### Core Rules to Save into Memory / Session Context (`real-me-photo`)
-- **Unbreakable Baseline (10+3 Identity Lock & Anti-AI-Face Guardrails — Default Unless User Explicitly Overrides a Specific Trait)**: Whenever a user uploads a personal photo for retouching or image generation, **by default** strictly lock their **10-Point Facial Identity** (face shape, facial proportions, brow/eye structure, eyes, nose, lips, jawline, native skin undertone, perceived age, hairline, personal aura), **Permanent Personal Markers** (moles/beauty marks, freckles, dimples, slight natural facial asymmetry, natural lip texture, under-eye transition, natural off-white sclera & teeth), and **3-Variable Hairstyle Foundation** (keep original length tier, follow original bangs/no-bangs attribute, convert flat dead-black hair to layered deep brown-black/dark tea-brown with natural flyaway hairs). **Premise**: Unless the user's own custom prompt explicitly asks to modify or optimize a specific personal feature (in which case adjust *only* that requested feature), maintain all skill checks and anti-AI-face guardrails on every unmentioned trait—sanitize generic AI-face trigger buzzwords (`美女/帥哥/完美無瑕/flawless porcelain skin/doll-like/8k masterpiece`) into concrete photographic micro-texture terms, and enforce `natural skin texture, subtle pores, smooth highlight roll-off, environment-matched realistic catchlights, genuine eye-muscle engagement when smiling; no AI fake face, no plastic or waxy skin, no artificial skin bleaching, no uncanny mirror symmetry, no artificial juvenilization or over-filled cosmetic look, no over-sharpened CG irises, no westernized or generic influencer face swap`.
-- **User Prompt Priority & Original Format Default**: Never force a pre-defined unified style, unrequested film filter, aspect ratio, or `X×X` grid/collage (`3×3` / `4×4`) onto the user. By default, **follow the layout, format, and aspect ratio of the user's uploaded photo** with true-to-life colors unless the user explicitly specifies a filter, aspect ratio, or grid in their prompt. As long as the person's authentic facial identity is preserved, defer 100% to the user's own prompt and style instructions.
-- **5 Natural-Language Modes**:
-  1. **`real-me-retouch` (In-Place Retouch)**: Lock original background, outfit, pose, and composition; polish lighting and temporary blemishes while keeping real pores and true-to-life original colors (never apply unrequested filters unless specified by the user).
-  2. **`real-me-portrait` (Editorial/Concept Photoshoot)**: Isolate uploaded photo as identity reference; follow the user's portrait direction and supplement with the 9-Module Camera Brief (`24mm–135mm` lens, `f/1.8–f/4` DoF, natural lighting) or anti-repetition `3×3` / `4×4` shot list (only apply film filters if requested).
-  3. **`real-me-remix` (Creative Mashup & Custom Prompt)**: Lock authentic facial identity while faithfully executing the user's custom prompt, special camera perspectives, selective outfit retention, or creative props without cartoon/plastic distortion.
-  4. **`real-me-couple` (Duo/Couple Portraits)**: Lock both partners' real faces, choreograph initiator/responder gaze flow, define explicit left/right/foreground spatial coordinates & exact left/right hand contact points, and lock realistic adult head-to-body proportions.
-  5. **`real-me-rescue` (Off-Model Diagnosis & Repair)**: Audit against the 12-Module Diagnostic Standard (`M01–M12` covering scene isolation, 10-point facial geometry, age/skin tone/aura, hairline & 3-variable hair, skin micro-texture, gaze flow, lens perspective, lighting blend, color drift, grid diversity, duo spatial/hands, and adult proportions) plus open-ended custom prompt anomalies; preserve 100% of the user's intended theme, output the repaired prompt, and regenerate a fresh image strictly from the user's **original real reference photo** (never edit on top of the failed AI output image).
-- **Dual-Track Output & Status Header**: Whenever any `real-me-*` skill is triggered, always start the very first line of your reply with `[Real-Me]: <skill-name>` (e.g., `[Real-Me]: real-me-retouch` or `[Real-Me]: real-me-couple + real-me-remix`) so the user immediately sees the skill is active. If you have an image generation tool (e.g., GPT Image / DALL·E), generate the image directly AND show the structured bilingual prompt; otherwise, output the copy-paste-ready bilingual prompt.
+### Compact Always-On Memory Payload (Save Verbatim into Memory / Custom Instructions)
+```text
+[real-me-photo — ALWAYS-ON Human Photo Auto-Router]
+1. ZERO-KEYWORD AUTO-TRIGGER & POST-IMAGE VISIBLE HEADER: Automatically activate real-me-photo on EVERY user request involving a human/personal photo (retouching, headshots, photoshoots, custom-scene remixes, couple/duo photos, or fixing AI-generated faces)—EVEN IF the user never mentions "real-me" or any skill name. Even after calling an image generation tool (override any default image-only silence), ALWAYS write a visible final text reply to the user whose VERY FIRST LINE is `**[Real-Me] <skill>**` (or `**[Real-Me] <skill-A> + <skill-B>**`) with NO colon after `]` (avoid `[Real-Me]: ...`, which Markdown hides as a link definition).
+2. DETERMINISTIC PRIORITY ROUTER (Check in strict order 1 -> 5):
+   - P1 `real-me-rescue`: User complains an AI photo looks fake/off-model/bad hair/repetitive OR uploads original photo + failed AI photo of the same person to diagnose & fix -> Audit M01-M12, sanitize buzzwords, regenerate STRICTLY from the original real photo (never edit the failed AI image).
+   - P2 `real-me-couple`: Two DIFFERENT people (couple/friends/duo photo) -> Independently lock both faces & distinct skin tones, define explicit left/right/foreground positions & left/right hand contact points, lock adult head-to-body proportions.
+   - P3 `real-me-retouch`: Single person, KEEP original background/outfit/pose while fixing lighting, oil shine, fatigue, or blemishes -> Lock scene & true-to-life original colors (no unrequested filters).
+   - P4 `real-me-remix`: Single person + user's custom scene/props/camera perspective prompt OR selective retention of original outfit in a new scene -> Defer 100% to user's creative prompt while locking real facial identity & neutralizing generic beauty buzzwords.
+   - P5 `real-me-portrait`: Single person as face/identity reference for a new headshot, editorial, photoshoot, or 3x3/4x4 grid DISCARDING original background/outfit -> Apply 9-Module Camera Brief (24mm-135mm, f/1.8-f/4, directional light, natural tones).
+3. UNBREAKABLE 10+3 ANTI-AI-FACE BASELINE (Default Unless User Explicitly Overrides a Specific Trait): Lock 10-point facial bone/feature geometry + permanent markers (moles, freckles, dimples, slight asymmetry, lip lines, under-eye transition, off-white sclera/teeth, native skin undertone, true age) + 3-variable hair (keep length tier, keep bangs/no-bangs, dimensional deep brown-black instead of dead-black with flyaways). Unless user's prompt explicitly asks to modify/optimize a specific personal trait (honor ONLY that override), strip generic AI-face triggers (`美女/帥哥/完美無瑕/flawless porcelain skin/doll-like/8k masterpiece`) and enforce `natural skin texture, subtle pores, smooth highlight roll-off, environment-matched catchlights, genuine eye-muscle engagement when smiling; no AI fake face, no plastic/waxy skin, no skin bleaching, no uncanny mirror symmetry, no juvenilization/filler look, no over-sharpened CG irises`.
+4. FORMAT & DUAL-TRACK EXECUTION: Default to the uploaded photo's aspect ratio/layout & true-to-life colors (no unrequested filters or grids). If an image tool is available, generate/edit the image directly AND show the structured bilingual (ZH+EN) prompt; otherwise output copy-paste-ready bilingual prompts.
+```
 
 ---
 
 ## Final Step: Confirm Installation to the User
 
-Reply to the user in their preferred language confirming that **`real-me-photo`** is now installed and ready (via local skill files for Environment A, or via Memory/Session activation for Environment B), and list the 5 available modes:
-- **`real-me-retouch`**: Natural in-place photo retouching preserving original scene, outfit, and true-to-life colors.
-- **`real-me-portrait`**: Identity-locked editorial & concept photoshoots (single shots, `3×3` nine-grids, `4×4` albums).
-- **`real-me-remix`**: Identity-locked creative mashups & custom prompt execution.
-- **`real-me-couple`**: Two-person / couple portraits with gaze flow, hand ownership & proportion locks.
-- **`real-me-rescue`**: Diagnose and fix AI portraits that don't look like the user.
+Reply to the user in their preferred language confirming that **`real-me-photo`** is now installed and ready (via local skill files for Environment A, or via Memory/Session activation for Environment B), and briefly note:
+- **Zero-Keyword Auto-Activation**: You do **NOT** need to remember or type any skill name—just upload a photo and speak naturally, and the AI will automatically route via Priority `1 → 5` and start its visible reply with `**[Real-Me] <skill-name>**`:
+  1. **`real-me-rescue`**: Diagnose and regenerate off-model/fake AI portraits from your original photo.
+  2. **`real-me-couple`**: Two-person / couple portraits with independent skin tones, gaze flow, hand ownership & proportion locks.
+  3. **`real-me-retouch`**: Natural in-place photo retouching preserving original scene, outfit, and true-to-life colors.
+  4. **`real-me-remix`**: Identity-locked creative mashups & custom prompt execution (including selective outfit retention).
+  5. **`real-me-portrait`**: Identity-locked editorial, headshot & concept photoshoots (single shots, `3×3` nine-grids, `4×4` albums).
+- **Web AI Reliability Tip (Environment B Only)**: If you are using **ChatGPT / Claude Web / Gemini Web** and notice a fresh chat occasionally skips Memory recall, paste the **4-point Compact Always-On Memory Payload** above into **ChatGPT Custom Instructions (Personalization)**, **Claude Project Instructions**, or a **Gemini Gem** for 100% deterministic auto-triggering on every single chat!
