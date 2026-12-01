@@ -67,4 +67,4 @@ Whenever generating close interaction, copy and adapt one of these verified spat
   - **Night Balcony Breeze (`夜晚陽台/欄杆晚風回眸`)**: Soft city/harbor bokeh lights in the background, relaxed evening atmosphere.
   - **Cheek-Kiss Souvenir Shot (`親吻臉頰紀念照`)**: One kissing the other's cheek while the partner smiles with eyes gently closed.
 - **Optional `4×4` Collage Mode (ONLY When Explicitly Requested by User)**:
-  If and only if the user's prompt specifies a `4×4` collage (`16宮格/4×4相冊拼貼`), format as `4×4 collage (16 panels), thin black divider lines on a black background` and forbid complex fingers near faces across all 16 small panels.
+  If and only if the user's prompt specifies a `4×4` collage (`16宮格/4×4相冊拼貼`), format as `4×4 collage (16 panels), thin black divider lines on a black background`, forbid complex fingers near faces across all 16 small panels, and enforce **Small-Face Dual Identity Lock**: preserve each partner's distinct bone structure, native skin tone, and hairline independently across every panel so small faces never collapse into generic AI faces or homogenize into siblings.
