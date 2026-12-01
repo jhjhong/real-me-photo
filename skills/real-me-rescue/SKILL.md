@@ -29,23 +29,23 @@ Activate this skill when the user's natural language request expresses frustrati
 
 ### Step 1: Run the 12-Module Standard Audit + Open-Ended Check
 
-> **Diagnostic Rule (Standard Baseline + Open-Ended Scope)**:
-> Treat **Modules `M01–M12`** below as your **mandatory baseline inspection criteria**—systematically verify each relevant dimension when comparing the original photo, failed AI output, and prompt. However, diagnosis is **NOT limited to these 12 items**: if you observe any additional visual anomaly or custom-prompt discrepancy (e.g., wrong prop, broken perspective, wardrobe error), diagnose and fix it alongside the triggered `M01–M12` modules.
+> **Diagnostic Rule (Standard Baseline + Open-Ended Scope + User Explicit Override Premise)**:
+> Treat **Modules `M01–M12`** below as your **mandatory baseline inspection criteria**—systematically verify each relevant dimension when comparing the original photo, failed AI output, and prompt. **Premise**: Unless the user's own custom prompt explicitly requested modifying or optimizing a specific personal feature (in which case do *not* treat that intentional requested adjustment as an error), enforce all `M01–M12` anti-AI-face checks and optimizations on every unmentioned feature. Diagnosis is also **NOT limited to these 12 items**: if you observe any additional visual anomaly or custom-prompt discrepancy (e.g., wrong prop, broken perspective, wardrobe error), diagnose and fix it alongside the triggered `M01–M12` modules.
 
 Consult [diagnostic-checklist.md](./references/diagnostic-checklist.md) for the exact fix snippets, and inspect against these criteria:
 
 1. **`M01` — Scene & Outfit Isolation (`原圖場景與穿搭隔離／保留檢查`)**
    - *Inspection Criteria*: Check whether a new photoshoot accidentally retained the original room, table, clothes, or posture—or conversely, whether an in-place retouch accidentally altered the original background/outfit.
-2. **`M02` — 10-Point Facial Bone & Feature Geometry (`10 點五官骨相與比例檢查`)**
-   - *Inspection Criteria*: Compare face shape, facial proportions, brow-and-eye structure, eye fold/spacing, nose bridge/tip, lip thickness, and jawline against the original photo. Check if the AI substituted a V-chin/big-eyed influencer face or westernized features.
+2. **`M02` — 10-Point Facial Geometry & Permanent Markers (`10 點五官骨相、微不對稱與永久特徵檢查`)**
+   - *Inspection Criteria*: Compare face shape, facial proportions, brow-and-eye structure, eye fold/spacing, nose bridge/tip, lip thickness, and jawline against the original photo. Check if the AI substituted a V-chin/big-eyed influencer face, westernized features, enforced uncanny mirror symmetry (`過度鏡像對稱`), or erased permanent personal markers (moles, freckles, dimples).
 3. **`M03` — Perceived Age, Skin Tone & Personal Aura (`年齡感、原生膚色與氣質檢查`)**
-   - *Inspection Criteria*: Check whether a mature/calm subject was made overly juvenile (`幼態化`) or aged, or whether natural warm/olive skin was bleached into pale cold-white skin (`假白冷白皮`).
+   - *Inspection Criteria*: Check whether a mature/calm subject was made overly juvenile (`幼態化`), given an over-filled cosmetic look (`醫美充氣感`), or aged; check whether natural warm/olive skin was bleached into pale cold-white skin (`假白冷白皮`).
 4. **`M04` — Hairline & 3-Variable Hairstyle Check (`髮際線與髮型 3 變數檢查`)**
    - *Inspection Criteria*: Check (1) hairline height/shape, (2) hair length tier, (3) bangs vs. bare forehead conflict, and (4) whether dark hair became a flat dead-black helmet (`死黑假髮塊`) instead of layered `deep brown-black / dark tea-brown` with natural flyaway hairs.
-5. **`M05` — Skin Micro-Texture & Catchlights (`真實膚質肌理與眼神光檢查`)**
-   - *Inspection Criteria*: Check for waxy airbrushed plastic skin (`塑膠磨皮肌`), erased pores, blown-out oily shine, or lifeless eyes missing realistic catchlights.
-6. **`M06` — Gaze Flow & Candid Micro-Expression (`眼神流向與動態微表情檢查`)**
-   - *Inspection Criteria*: Check if the subject is staring blankly with a frozen studio catalog smile (`影樓假笑`) instead of an in-motion candid moment with natural facial relaxation.
+5. **`M05` — Skin Micro-Texture, Catchlights & Buzzword Audit (`真實膚質肌理、眼神光與 AI 誘發詞檢查`)**
+   - *Inspection Criteria*: Check for waxy/plastic airbrushed skin (`塑膠磨皮肌`), erased pores/lip lines/under-eye transitions, glowing pure-white teeth or sclera (`死白牙齒與眼白`), over-sharpened CG irises, catchlights mismatched with scene lighting (`眼神光與環境光源脫節`), or AI-face trigger buzzwords in the prompt (`"美女/帥哥/完美無瑕/flawless porcelain skin/doll-like/8k masterpiece"`).
+6. **`M06` — Gaze Flow, Eye-Muscle Engagement & Candid Micro-Expression (`眼神流向、眼輪匝肌聯動與動態微表情檢查`)**
+   - *Inspection Criteria*: Check if the subject has a vacant gaze or a frozen mouth-only "botox" catalog smile (`嘴笑眼沒笑／影樓假笑`) instead of genuine eye-muscle engagement and an in-motion candid moment with natural facial relaxation.
 7. **`M07` — Focal Length & Perspective Distortion (`鏡頭焦段與臉部透視變形檢查`)**
    - *Inspection Criteria*: Check for wide-angle facial distortion (enlarged nose/head) due to missing focal length anchors (`35mm/50mm/85mm`), or fake cutout Gaussian blur instead of natural optical bokeh (`f/1.8–f/4`).
 8. **`M08` — Lighting Direction & Composite Blending (`光線方向與明暗融合檢查`)**
@@ -67,7 +67,7 @@ Show the user **2 to 5 concise bullet points** citing the triggered module codes
 
 ### Step 3: Output the Refactored Prompt & Regenerate (Dual-Track)
 
-> **Non-Intrusive Refactoring Rule**: When rewriting the user's prompt, **preserve 100% of their intended style, scene, framing, perspective, and creative direction**. Only inject or repair the missing identity-lock, hair-variable, optical, spatial, or skin-realism clauses that caused the failure—never replace the user's theme with an unrelated style!
+> **Non-Intrusive Refactoring & Buzzword Sanitization Rule**: When rewriting the user's prompt, **preserve 100% of their intended style, scene, framing, perspective, and creative direction**. Strip or translate only AI-face trigger buzzwords (`"美女/帥哥/完美無瑕/flawless porcelain skin/doll-like/8k masterpiece"`) and inject the missing identity-lock, permanent-trait, hair-variable, optical, spatial, or skin-realism clauses that caused the failure—never replace the user's theme with an unrelated style!
 
 0. **Status Header (First Line of Reply)**: Always begin your response with `[Real-Me]: real-me-rescue` on the very first line so the user immediately knows this skill is active.
 1. **Refactored Bilingual Prompts**: Provide the complete, patched **Chinese** and **English** prompts with the missing modules cleanly integrated.
