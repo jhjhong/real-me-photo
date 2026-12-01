@@ -53,3 +53,24 @@ When the user's original photo suffers from bad lighting (e.g., harsh overhead i
    - Rich tonal range, organic silver-halide grain, expressive contrast emphasizing gaze and facial structure.
 6. **Vintage iPhone / Disposable Film (千禧/舊手機隨手拍感)**
    - Slight highlight bloom, faded blacks, warm nostalgic color shift, authentic candid snapshot texture (great when the user wants a "less AI, more real camera roll" vibe).
+
+---
+
+## 4. Anti-AI-Face Retouch Boundary & Buzzword Sanitization (反 AI 臉修圖紅線與誘發詞淨化表)
+
+Use this checklist to prevent models from turning a real person into a waxy, over-smoothed AI face during retouching:
+
+### A. Permanent Identity Traits vs. Temporary Blemishes
+- **Default Preserve Permanently (Unless User's Custom Prompt Explicitly Asks to Modify a Specific Trait)**:
+  - Facial bone structure, natural slight left/right facial asymmetry, distinctive moles / beauty marks / birthmarks, natural freckles, dimples, natural under-eye transition, natural lip texture/lines, native warm/olive/deep skin undertone, and natural off-white sclera & teeth (never glowing `#FFFFFF`).
+  - *User Override Premise*: If the user explicitly requests modifying or optimizing a specific feature (e.g., fading freckles, removing a mole, brightening skin tone slightly), apply *only* that requested change and keep all other unmentioned checks and anti-AI-face protections active.
+- **Clean Up Temporarily (Default)**:
+  - Transient acne/blemishes, stray forehead/nose oil glare, harsh overhead dark casts, and stray distracting hairs.
+
+### B. Buzzwords That Trigger "AI Face" Drift (Strip & Replace)
+| Avoid Feeding to Image Model (易誘發 AI 臉詞) | Replace With Photographic Realism Anchor (攝影寫實替代詞) |
+| :--- | :--- |
+| `flawless skin / porcelain skin / 完美無瑕肌 / 零毛孔 / 磨皮美顏` | `evened-out temporary blemishes with intact natural skin texture, subtle pores, and smooth highlight roll-off` |
+| `beautiful woman / handsome man / doll-like / 美女 / 帥哥 / 網紅感` | `authentic subject matching the uploaded reference photo's exact 10-point facial identity and personal aura` |
+| `perfectly symmetric face / 完美對稱五官` | `natural slight facial asymmetry matching the real person` |
+| `ultra sharp 8k masterpiece / 高清精緻細節` | `crisp natural lens focus with realistic micro-texture, environment-matched catchlights, never over-sharpened CG rendering` |
