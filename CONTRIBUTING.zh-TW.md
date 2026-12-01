@@ -6,7 +6,7 @@
 
 ## 回報問題、提建議
 
-- **生圖失真／不像本人回報**：開 Issue 時請註明使用的生圖環境（如 ChatGPT / GPT Image 2、Nano Banana、Midjourney、Flux）、觸發的技能標記（如 `[Real-Me]: real-me-portrait`）、你輸入的原始 Prompt，以及觸發了 [12 模組翻車檢查表](skills/real-me-rescue/references/diagnostic-checklist.zh-TW.md) 中的哪種症狀（`M01–M12`）。**請勿在公開 Issue 上傳未經授權或含敏感個資的私人照片。**
+- **生圖失真／不像本人回報**：開 Issue 時請註明使用的生圖環境（如 ChatGPT / GPT Image 2、Nano Banana、Midjourney、Flux）、觸發的技能標記（如 `**[Real-Me] real-me-portrait**`）、你輸入的原始 Prompt，以及觸發了 [12 模組翻車檢查表](skills/real-me-rescue/references/diagnostic-checklist.zh-TW.md) 中的哪種症狀（`M01–M12`）。**請勿在公開 Issue 上傳未經授權或含敏感個資的私人照片。**
 - **新增攝影配方／分鏡模板**：想新增底片色調、光位配方或雙人互動姿勢，建議先開 Issue 討論要歸入哪個 Skill 的 `references/`，確定方向再動手。
 - **安裝腳本與跨平台相容性**：若在特定 Agent（Antigravity、Claude Code、Codex、Cursor、Windsurf、OpenClaw）安裝失敗，請附上作業系統、Shell 環境與終端機輸出訊息。
 - **翻譯與文件修正**：說明是哪一個語言檔案（`README*.md` 或 `*.zh-TW.md`）與修改段落。
@@ -49,7 +49,7 @@ skills/
 
 1. **10+3 真我鎖臉底線不能破**：所有技能都必須嚴格守住 **10 點五官氣質錨點**（臉型、三庭五眼比例、眉眼結構、眼睛、鼻子、嘴唇、下頜線、原生膚色、真實年齡感、髮際線、個人氣質）與 **髮型 3 變數原則**（跟隨原圖長度體系、跟隨原圖有無瀏海屬性、黑髮轉寫為具層次感的深棕黑／黑茶色而非死黑假髮塊），並強制包含 `natural skin texture, subtle pores, realistic catchlights; no AI fake face, no plastic skin`。
 2. **使用者 Prompt 優先、原圖格式與原色預設**：絕不強迫使用者套用預設風格、未指定的底片濾鏡（如 `Kodak Portra 400`、`Classic Chrome`）、畫面比例或 `3×3`／`4×4` 九宮格。預設一律跟隨上傳照片的構圖比例與自然真實色彩，只有在使用者明確要求時才套用濾鏡或拼圖分鏡。
-3. **首行 `[Real-Me]: <skill-name>` 啟動標記與雙軌輸出**：每次觸發技能時，回覆第一行必須固定輸出 `[Real-Me]: <skill-name>`（組合呼叫則為 `[Real-Me]: <skill-A> + <skill-B>`），若環境有生圖工具則直接出圖，並同步輸出中英雙語結構化 Prompt。
+3. **首行 `**[Real-Me] <skill-name>**` 啟動標記與雙軌輸出**：每次觸發技能時（不可只回圖不附文字），回覆第一行必須固定輸出 `**[Real-Me] <skill-name>**`（組合呼叫則為 `**[Real-Me] <skill-A> + <skill-B>**`，且 `]` 後不加冒號以避免被 Markdown 當成隱藏連結定義吃掉），若環境有生圖工具則直接出圖，並同步輸出中英雙語結構化 Prompt。
 4. **`real-me-rescue` 嚴禁拿失敗 AI 圖二次修改**：診斷後重新生圖時，必須綁定使用者的**「本人真實原始照片」**重新生成，絕對不能拿已經失真、變成陌生網紅臉的失敗輸出圖去二次修改。
 5. **漸進式揭露（Progressive Disclosure）**：`SKILL.md` 只放觸發條件、核心防護規則、主模板與執行步驟；詳細的焦段參數表、底片字典、分鏡表與 `M01–M12` 檢查矩陣請放進 `references/*.md`，避免塞爆 AI 的 Context Window。
 6. **測試不碰使用者的真實技能目錄**：測試 `install/install.sh` 時，務必使用 `--target "$TMP_DIR"` 指向暫存資料夾，不要直接覆蓋 `~/.gemini/skills`、`~/.claude/skills`、`~/.codex/skills` 或 `~/.agents/skills`。

@@ -9,8 +9,8 @@
 **留觅（Real-Me Photo）**取自英文 `Real-Me` 的中文谐音，寓意在 AI 影像时代里**“留住真我、寻觅光影”**。这是一套专为 AI Agent 打造的真实感人像修图与写真企划 Skills：原图自然美化、身份参考意象写真、自拍结合趣味提示词二创、双人情侣互动精控，用日常自然语言就能直接调用或自由混搭。
 
 - **拒绝陌生 AI 网红脸**：内建 10 点五官气质锚点＋永久个人特征保留（原生痣、酒窝、微不对称、原生肤色不漂白、与环境光源一致的眼神光）＋发型 3 变量原则＋AI 脸诱发词净化机制——**除非你的自定义 Prompt 明确指定要修改或优化某项个人特征**，否则默认全程维持 Skills 的反 AI 脸检查与真实感保护
-- **五大模块化 Skills**：按场景细分为原图修图、意象写真、创意混搭、情侣合照、失真修复，自然语言直接沟通与组合
-- **双轨自动适配输出**：回复首行固定显示 `[Real-Me]: <skill>` 确认技能生效；环境有生图工具时直接出图并附上 Prompt，纯对话环境自动输出中英双语结构化提示词（适用 GPT Image 2、Nano Banana、Midjourney、Flux）
+- **五大模块化 Skills（免记技能名・优先级自动路由）**：内建 `P1 失真修复 → P2 双人情侣 → P3 原图修图 → P4 创意混搭 → P5 意象写真` 确定性自动路由，日常自然语言即可精准触发与组合（[install/INSTALL.md](install/INSTALL.md) 另附精简常驻路由规则，支持 ChatGPT 记忆／Custom Instructions、Claude Projects 与 Gemini Gems）
+- **双轨自动适配输出**：回复首行固定显示 `**[Real-Me] <skill>**` 确认技能生效；环境有生图工具时直接出图并附上 Prompt，纯对话环境自动输出中英双语结构化提示词（适用 GPT Image 2、Nano Banana、Midjourney、Flux）
 - **开源（MIT）、零命令安装**：把一段话发给 AI 就能自动装好，支持 Antigravity、Claude Code、Codex、Cursor、Windsurf、OpenClaw 与 ChatGPT
 
 ⚡ 安装：**[粘贴 Prompt 自动安装](#安装)**　🧩 技能列表：[五大 Skills](#功能)　📖 自动安装规范：[install/INSTALL.md](install/INSTALL.md)

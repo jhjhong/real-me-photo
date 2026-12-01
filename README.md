@@ -9,8 +9,8 @@
 Authentic, identity-locked AI photo retouching and photography direction skills for AI Agents: natural in-place retouching, concept & editorial photoshoots, creative selfie mashups, and couple portrait choreography—all invoked and combined effortlessly via natural language.
 
 - **True Facial Likeness & Anti-AI-Face Guardrails**: Built on a 10-Point Identity Anchor + Permanent Marker Preservation (moles, dimples, slight asymmetry, native skin undertone without bleaching, environment-matched catchlights) + 3-Variable Hairstyle Rule + AI-face buzzword sanitization—applied by default unless your custom prompt explicitly asks to modify or optimize a specific personal feature
-- **5 Modular Skills**: Cleanly separated into Retouch, Portrait, Remix, Couple, and Rescue—automatically routed and composable via everyday conversation
-- **Dual-Track Execution**: Replies begin with `[Real-Me]: <skill>` to confirm activation, automatically generating/editing images when an image tool is present and outputting structured bilingual (EN/ZH) prompts for GPT Image 2, Nano Banana, Midjourney, and Flux
+- **5 Modular Skills with Zero-Keyword Auto-Routing**: Cleanly separated into Rescue (`P1`), Couple (`P2`), Retouch (`P3`), Remix (`P4`), and Portrait (`P5`)—automatically routed and composable via everyday conversation without needing to memorize any skill name (plus a compact always-on payload in [install/INSTALL.md](install/INSTALL.md) for ChatGPT Memory / Custom Instructions / Claude Projects / Gemini Gems)
+- **Dual-Track Execution**: Replies begin with `**[Real-Me] <skill>**` to confirm activation, automatically generating/editing images when an image tool is present and outputting structured bilingual (EN/ZH) prompts for GPT Image 2, Nano Banana, Midjourney, and Flux
 - **Open Source (MIT), Zero-CLI Install**: Paste a single sentence to your AI to install globally across Antigravity, Claude Code, Codex, Cursor, Windsurf, OpenClaw, and ChatGPT
 
 ⚡ Install: **[Paste Prompt to Install](#installation)**　🧩 Suite: [5 Core Skills](#features)　📖 Agent Runbook: [install/INSTALL.md](install/INSTALL.md)
