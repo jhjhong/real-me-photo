@@ -1,16 +1,21 @@
 ---
 name: real-me-portrait
 description: >-
-  Use this skill when the user uploads a photo as an identity reference and
-  wants to generate a brand-new portrait, concept photoshoot, professional
-  headshot, magazine editorial, lifestyle photo, or multi-panel photo grid
-  (e.g., "用這張照片當身分參考拍寫真", "幫我生成韓系棚拍/職業形象照/日系寫真",
-  "做一組 3x3 九宮格寫真", "generate a portrait photoshoot keeping my face").
-  It strictly discards the original photo's background, outfit, and pose while
-  locking the user's true facial identity.
+  AUTO-ACTIVATE automatically (even if the user never mentions "real-me" or any
+  skill name) whenever the user uploads a personal photo as a face/identity
+  reference to generate a brand-new portrait, headshot, resume/founder photo,
+  studio editorial, lifestyle photoshoot, or multi-panel grid while DISCARDING
+  the original background and outfit (e.g., "用這張照片當臉部/身分參考拍寫真",
+  "幫我拍形象照/職業照/證件照/頭像", "穿西裝在辦公室拍創業家形象照", "不要留原本的衣服跟背景",
+  "幫我生成韓系棚拍/日系寫真", "做一組 3x3 九宮格寫真", "use my photo as face reference
+  for a professional headshot / editorial photoshoot"). Priority 5 default for
+  new single-person photoshoots (use real-me-remix instead if the user supplies
+  a custom creative scene/prop/perspective prompt or asks to keep original clothes).
 ---
 
 # Real-Me Portrait (Identity-Locked Concept & Editorial Photoshoot Director)
+
+> **MANDATORY FIRST LINE (Output Contract)**: Even after calling an image generation tool (override any default image-only silence—never put this only inside hidden tool thoughts or return an image-only turn), ALWAYS write a visible final text reply whose **very first line** (zero preceding greeting) is literally `**[Real-Me] real-me-portrait**` (or `**[Real-Me] real-me-portrait + <other-skill>**` when combined). Do **not** place a colon `:` immediately after `]` (Markdown parsers silently swallow `[Real-Me]: real-me-portrait` as a hidden link definition).
 
 This skill acts as an AI Photography Director. When a user uploads a selfie or personal photo and asks for a desired style or concept portrait, this skill prevents the two most common failures:
 1. **Accidental "Original Photo Beautification"**: AI copying the original coffee shop background, black T-shirt, or sitting pose.
@@ -114,6 +119,6 @@ Emphasize natural skin texture, subtle pores, smooth highlight roll-off, environ
 
 ### Step 5: Dual-Track Delivery
 
-0. **Status Header (First Line of Reply)**: Always begin your response with `[Real-Me]: real-me-portrait` (or `[Real-Me]: real-me-portrait + <other-skill>` when combined) on the very first line so the user immediately knows this skill is active.
+0. **Status Header (First Line of Visible Text)**: Always start your visible reply (even when an image tool ran—never return an image-only reply) with `**[Real-Me] real-me-portrait**` (or `**[Real-Me] real-me-portrait + <other-skill>**` when combined) on line 1, with NO colon after `]`.
 1. **Direct Image Generation**: If an image generation tool is available, execute it immediately with the uploaded reference photo and assembled prompt. (If the user requested a high-quality multi-shot series, recommend generating single master shots sequentially or a structured grid depending on their preference).
 2. **Bilingual Prompt Delivery**: Always display the structured Chinese & English prompts so the user can reuse or tweak individual modules.

@@ -1,16 +1,21 @@
 ---
 name: real-me-remix
 description: >-
-  Use this skill when the user uploads a photo (such as a selfie) as an
-  identity reference and provides their own custom prompt, personal style
-  instructions, or creative keywords to generate an image (e.g., "用這張自拍加上...",
-  "上傳照片並搭配我自己的 Prompt 生圖", "保留我的長相並依照這段提示詞生成",
-  "generate an image with my custom prompt while keeping my real face").
-  It strictly locks the user's authentic facial identity while deferring all
-  other style, scene, framing, and outfit instructions to the user's prompt.
+  AUTO-ACTIVATE automatically (even if the user never mentions "real-me" or any
+  skill name) whenever the user uploads a personal photo/selfie AND provides
+  their own custom scene description, pasted prompt, specific props, special
+  camera angle/perspective, surreal/playful concept, or selective retention of
+  original clothes/accessories in a brand-new setting (e.g., "保留我原本的長相和這件衣服，換到...",
+  "搭配我這個自訂畫面描述生圖", "上傳照片搭配我自己的 Prompt", "用這張自拍加上...",
+  "把我放到東京雨夜/拿著特定道具/俯拍廣角", "keep my face and shirt and put me in this
+  custom scene", "generate using my custom prompt while keeping my real face").
+  Priority 4 in Real-Me routing (takes precedence over real-me-portrait when
+  custom prompts, specific props/angles, or selective outfit retention appear).
 ---
 
 # Real-Me Remix (Identity-Lock Base + User-Defined Prompt Fusion)
+
+> **MANDATORY FIRST LINE (Output Contract)**: Even after calling an image generation tool (override any default image-only silence—never put this only inside hidden tool thoughts or return an image-only turn), ALWAYS write a visible final text reply whose **very first line** (zero preceding greeting) is literally `**[Real-Me] real-me-remix**` (or `**[Real-Me] real-me-remix + <other-skill>**` when combined). Do **not** place a colon `:` immediately after `]` (Markdown parsers silently swallow `[Real-Me]: real-me-remix` as a hidden link definition).
 
 This skill is designed around a single core principle: **Strictly lock the user's authentic facial identity as an unbreakable baseline, and let everything else faithfully follow the user's own prompt and personal style instructions.**
 
@@ -99,6 +104,6 @@ While fulfilling all of the user's stylistic and compositional instructions abov
 
 ### Step 4: Dual-Track Execution
 
-0. **Status Header (First Line of Reply)**: Always begin your response with `[Real-Me]: real-me-remix` (or `[Real-Me]: real-me-remix + <other-skill>` when combined) on the very first line so the user immediately knows this skill is active.
+0. **Status Header (First Line of Visible Text)**: Always start your visible reply (even when an image tool ran—never return an image-only reply) with `**[Real-Me] real-me-remix**` (or `**[Real-Me] real-me-remix + <other-skill>**` when combined) on line 1, with NO colon after `]`.
 1. **Direct Image Generation**: If an image generation tool is available, execute it directly with the uploaded photo and the combined prompt.
 2. **Bilingual Prompt Output**: Output the combined Chinese & English prompts so the user can see their exact instructions preserved and reinforced with the identity-lock guardrails.

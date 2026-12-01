@@ -1,14 +1,21 @@
 ---
 name: real-me-rescue
 description: >-
-  Use this skill when the user complains that an AI-generated or retouched
-  photo does not look like them, looks like a fake influencer/plastic face,
-  has repetitive poses, or wants you to diagnose and fix a flawed portrait
-  prompt (e.g., "為什麼生出來不像我？", "這張圖太假太像網紅臉了幫我改",
-  "幫我診斷並優化這段生圖 Prompt", "fix my portrait prompt so it looks like me").
+  HIGHEST PRIORITY — AUTO-ACTIVATE automatically (even if the user never
+  mentions "real-me" or any skill name) whenever the user uploads a flawed AI
+  portrait (alone or alongside their original real photo) or complains that an
+  AI-generated/retouched photo does not look like them, looks plastic/fake,
+  changed their hair/skin, repeated poses, or asks to diagnose/fix/regenerate
+  a failed portrait or prompt (e.g., "生出來完全不像我", "第一張原圖第二張是失敗AI圖",
+  "皮膚跟髮型很假幫我找出問題重拍", "為什麼總出圖不像本人", "這張太像網紅臉了幫我改",
+  "doesn't look like me, find what went wrong and regenerate from my original
+  photo"). Priority 1 in Real-Me routing (ALWAYS beats couple/portrait when
+  comparing an original photo vs. a failed AI image of the same person).
 ---
 
 # Real-Me Rescue (Off-Model Portrait Diagnosis & Prompt Refactoring Doctor)
+
+> **MANDATORY FIRST LINE (Output Contract)**: Even after calling an image generation tool (override any default image-only silence—never put this only inside hidden tool thoughts or return an image-only turn), ALWAYS write a visible final text reply whose **very first line** (zero preceding greeting) is literally `**[Real-Me] real-me-rescue**`. Do **not** place a colon `:` immediately after `]` (Markdown parsers silently swallow `[Real-Me]: real-me-rescue` as a hidden link definition).
 
 When users try to generate AI portraits on their own, they frequently hit a wall: the result is "pretty, but a total stranger," "stuck with the original messy background," or "stiff like a cheap photo studio sample."
 
@@ -69,7 +76,7 @@ Show the user **2 to 5 concise bullet points** citing the triggered module codes
 
 > **Non-Intrusive Refactoring & Buzzword Sanitization Rule**: When rewriting the user's prompt, **preserve 100% of their intended style, scene, framing, perspective, and creative direction**. Strip or translate only AI-face trigger buzzwords (`"美女/帥哥/完美無瑕/flawless porcelain skin/doll-like/8k masterpiece"`) and inject the missing identity-lock, permanent-trait, hair-variable, optical, spatial, or skin-realism clauses that caused the failure—never replace the user's theme with an unrelated style!
 
-0. **Status Header (First Line of Reply)**: Always begin your response with `[Real-Me]: real-me-rescue` on the very first line so the user immediately knows this skill is active.
+0. **Status Header (First Line of Visible Text)**: Always start your visible reply (even when an image tool ran—never return an image-only reply) with `**[Real-Me] real-me-rescue**` on line 1, with NO colon after `]`.
 1. **Refactored Bilingual Prompts**: Provide the complete, patched **Chinese** and **English** prompts with the missing modules cleanly integrated.
 2. **Direct Regeneration from Original Reference Photo (Never Edit the Failed Output)**:
    - **CRITICAL**: Always bind the user's **original real reference photo** as the identity source when running the patched prompt—**never** perform an in-place edit or img2img on top of the failed AI output image (because the user's true 10-point facial identity is already lost/drifted in that failed image).

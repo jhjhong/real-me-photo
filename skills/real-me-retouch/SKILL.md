@@ -1,17 +1,21 @@
 ---
 name: real-me-retouch
 description: >-
-  Use this skill standalone when the user wants to retouch, enhance, or beautify
-  an existing photo while preserving the original background, outfit, pose,
-  composition, and authentic facial identity (e.g., "幫我修這張照片", "原圖修圖美化",
-  "修膚質跟光線但不要像網紅假臉", "retouch my selfie naturally"). You can also
-  switch to or combine this skill with real-me-portrait, real-me-remix, or
-  real-me-couple—whether or not the user explicitly mentioned retouching in
-  their other prompts—to apply the 8-tier authentic skin micro-texture and
-  lighting polish system.
+  AUTO-ACTIVATE automatically (even if the user never mentions "real-me" or any
+  skill name) whenever the user uploads a personal photo/selfie and wants to
+  retouch, polish, fix lighting/oil shine/fatigue, or naturally enhance the photo
+  WHILE KEEPING the original background, outfit, and pose (e.g., "幫我修這張照片",
+  "自然修一下這張自拍", "修油光跟疲態", "修膚質跟光線", "氣色好一點但原背景和衣服留著",
+  "原圖修圖美化", "不要修成網紅假臉", "retouch my selfie naturally", "fix oily shine
+  and overhead shadow keeping original background"). Priority 3 in Real-Me
+  routing (after rescue & couple). Can also be combined with real-me-portrait,
+  real-me-remix, or real-me-couple to apply the 8-tier authentic skin
+  micro-texture and lighting polish system.
 ---
 
 # Real-Me Retouch (In-Place Photo Enhancement & Authentic Beautification)
+
+> **MANDATORY FIRST LINE (Output Contract)**: Even after calling an image generation tool (override any default image-only silence—never put this only inside hidden tool thoughts or return an image-only turn), ALWAYS write a visible final text reply whose **very first line** (zero preceding greeting) is literally `**[Real-Me] real-me-retouch**` (or `**[Real-Me] real-me-retouch + <other-skill>**` when combined). Do **not** place a colon `:` immediately after `]` (Markdown parsers silently swallow `[Real-Me]: real-me-retouch` as a hidden link definition).
 
 This skill transforms an uploaded personal photo into a naturally retouched, photographer-grade image **without changing the person into a stranger or altering the original scene**. It solves the common AI retouching failure where models over-smooth skin into plastic, westernize or "influencer-fy" facial features, or accidentally hallucinate new backgrounds and clothes.
 
@@ -102,7 +106,7 @@ No AI fake face, no plastic or waxy skin, no over-retouched beauty-filter look, 
 
 ### Step 4: Dual-Track Execution
 
-0. **Status Header (First Line of Reply)**: Always begin your response with `[Real-Me]: real-me-retouch` (or `[Real-Me]: real-me-retouch + <other-skill>` when combined) on the very first line so the user immediately knows this skill is active.
+0. **Status Header (First Line of Visible Text)**: Always start your visible reply (even when an image tool ran—never return an image-only reply) with `**[Real-Me] real-me-retouch**` (or `**[Real-Me] real-me-retouch + <other-skill>**` when combined) on line 1, with NO colon after `]`.
 1. **If an image generation/editing tool is available in your environment**:
    - Call the image tool directly using the constructed prompt and the user's uploaded image.
    - Present the generated image alongside the structured prompt so the user can see what adjustments were applied.

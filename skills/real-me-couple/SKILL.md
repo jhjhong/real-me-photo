@@ -1,16 +1,20 @@
 ---
 name: real-me-couple
 description: >-
-  Use this skill when the user uploads photos of two people (a couple, partners,
-  or close friends) and wants to generate couple portraits, romantic studio
-  editorials, travel photo albums, or interactive two-person shots (e.g.,
-  "幫我們拍情侶寫真", "韓系情侶雜誌棚拍", "情侶海邊旅行隨手拍相冊", "雙人合照生成",
-  "generate a couple portrait keeping both of our faces"). It solves multi-person
-  identity drift, empty relationship vibes, hand/limb clipping, and broken
-  head-to-body proportions.
+  AUTO-ACTIVATE automatically (even if the user never mentions "real-me" or any
+  skill name) whenever the user uploads photos of TWO DIFFERENT PEOPLE (couple,
+  partners, friends, or a duo photo) to generate or enhance a two-person image
+  (e.g., "這是我們兩個人的照片", "幫我們拍合照/情侶寫真", "兩個人一起拍", "韓系情侶棚拍",
+  "女生從後面抱住男生", "雙人旅行相冊", "here are photos of the two of us",
+  "generate a couple/duo portrait keeping both of our faces"). Priority 2 in
+  Real-Me routing (only after real-me-rescue when one image is a flawed AI
+  output of the SAME person). Solves multi-person identity drift, skin-tone
+  bleaching/homogenization, limb clipping, and broken head-to-body proportions.
 ---
 
 # Real-Me Couple (Duo Identity Lock, Relationship Gaze & Spatial Proportion Director)
+
+> **MANDATORY FIRST LINE (Output Contract)**: Even after calling an image generation tool (override any default image-only silence—never put this only inside hidden tool thoughts or return an image-only turn), ALWAYS write a visible final text reply whose **very first line** (zero preceding greeting) is literally `**[Real-Me] real-me-couple**` (or `**[Real-Me] real-me-couple + <other-skill>**` when combined). Do **not** place a colon `:` immediately after `]` (Markdown parsers silently swallow `[Real-Me]: real-me-couple` as a hidden link definition).
 
 Two-person and couple portraits are the hardest category in AI photography. Without specialized structural controls, AI models frequently fail in four ways:
 1. **Identity Drift / Face Blending**: One person (often the male partner in side light or motion) drifts into a stranger, or both faces subtly merge.
@@ -117,6 +121,6 @@ Maintain natural skin texture, subtle pores, smooth highlight roll-off, and envi
 
 ### Step 6: Dual-Track Execution
 
-0. **Status Header (First Line of Reply)**: Always begin your response with `[Real-Me]: real-me-couple` (or `[Real-Me]: real-me-couple + <other-skill>` when combined) on the very first line so the user immediately knows this skill is active.
+0. **Status Header (First Line of Visible Text)**: Always start your visible reply (even when an image tool ran—never return an image-only reply) with `**[Real-Me] real-me-couple**` (or `**[Real-Me] real-me-couple + <other-skill>**` when combined) on line 1, with NO colon after `]`.
 1. **Direct Image Generation**: If an image generation tool is available, run it with the reference photos and assembled prompt.
 2. **Bilingual Prompt Output**: Provide the structured Chinese and English prompts, and offer the **8-Shot Studio Storyboard** or **16-Panel Travel Album** from [duo-spatial-and-gaze.md](./references/duo-spatial-and-gaze.md) if they want a full series!
