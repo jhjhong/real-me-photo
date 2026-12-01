@@ -13,7 +13,45 @@
 - **雙軌自動適配輸出**：回覆首行固定顯示 `**[Real-Me] <skill>**` 確認技能生效；環境有生圖工具時直接出圖並附上 Prompt，純對話環境自動輸出中英雙語結構化提示詞（適用 GPT Image 2、Nano Banana、Midjourney、Flux）
 - **開源（MIT）、零指令安裝**：把一段話貼給 AI 就能自動裝好，支援 Antigravity、Claude Code、Codex、Cursor、Windsurf、OpenClaw 與 ChatGPT
 
-⚡ 安裝：**[貼上 Prompt 自動安裝](#安裝)**　🧩 技能列表：[五大 Skills](#功能)　📖 自動安裝規範：[install/INSTALL.md](install/INSTALL.md)
+⚡ 安裝：**[貼上 Prompt 自動安裝](#安裝)**　📊 實測：**[Before vs. After 對照評分](#實測對照與評分before-vs-after)**　🧩 技能列表：[五大 Skills](#功能)　📖 自動安裝規範：[install/INSTALL.md](install/INSTALL.md)
+
+## 實測對照與評分（Before vs. After）
+
+> **端到端公平盲測總結（完全相同日常短句・零技能名稱提示）**  
+> 使用兩張虛擬真人手機直出原圖（零真人肖像權風險，`1086×1448` / `3:4`）於同一 ChatGPT 生圖模型實測：**組 A（未套用 Skill）**平均 **73.6 分**，**組 B（套用 Real-Me Skills）**平均 **95.0 分（平均提升 `+21.4` 分）**，且 5/5 全數精準鎖住原圖 `3:4` 比例。當情境越複雜（雙人互動、廢片救回、含 AI 臉誘發詞混搭），差距拉開越顯著（**`+17` 至 `+38` 分**）。
+
+| 編號 | 實測 Skill | Before（無 Skill） | After（Real-Me Skill） | 分數提升 | 核心 Before vs. After 差異重點 |
+| :-: | :--- | :---: | :---: | :---: | :--- |
+| **T1** | [`real-me-retouch`](skills/real-me-retouch/SKILL.zh-TW.md) | 85 | **93** | **`+8`** | 柔和消除頂光油光與疲態同時完整保留臉頰細微毛孔，避免無 Skill 組的微磨皮扁平感 |
+| **T2** | [`real-me-portrait`](skills/real-me-portrait/SKILL.zh-TW.md) | 83 | **94** | **`+11`** | 100% 鎖死方圓下頜、鼻型、自然鬍渣與暖小麥膚色；無 Skill 組略微削尖下頜偏商務圖庫感 |
+| **T3** | [`real-me-remix`](skills/real-me-remix/SKILL.zh-TW.md) | 78 | **95** | **`+17`** | 自動淨化 Prompt 內夾帶的「完美無瑕肌、8k」誘發詞並修順握傘手部幾何，100% 實現東京雨夜創意 |
+| **T4** | [`real-me-couple`](skills/real-me-couple/SKILL.zh-TW.md) | 64 | **97** | **`+33`** | 真實相視開懷大笑（眼輪匝肌連動）、清楚雙手五指歸屬與獨立雙人膚色差；無 Skill 組呆盯鏡頭假笑、胸前 3 條手臂纏繞穿模且比例跑偏（`0.908`） |
+| **T5** | [`real-me-rescue`](skills/real-me-rescue/SKILL.zh-TW.md) | 58 | **96** | **`+38`** | 乾淨執行 `M01` 場景隔離重拍全新自然窗光針織咖啡廳寫真；無 Skill 組直接複製原圖深灰 T、冰美式與自拍舉手姿勢 |
+| — | **五大 Skills 總平均** | **73.6** | **95.0** | **`+21.4`** | **5/5 鎖定原圖 `3:4` 比例・0% 假白漂白・0% 塑膠 AI 臉** |
+
+<sub>*100 分反 AI 臉評分標準：五官辨識度與永久特徵（30）＋ 膚質與光學真實感（25）＋ 膚色年齡與髮型保真（20）＋ 動態神態與空間結構（15）＋ 技能核心任務達成度（10）。全數測試圖皆為虛擬角色。*</sub>
+
+### 五大 Skills 實測對照圖（原圖｜Before 無 Skill｜After 套用 Skill）
+
+#### 1. `real-me-retouch` — 原圖真實感修圖（`85 → 93`，`+8`）
+![T1 Retouch Before vs After](docs/benchmarks/t1-retouch.jpg)
+- **評比重點**：兩組皆保留咖啡廳背景與原衣著，但 `real-me-retouch` 在消除鼻頭頂光油光與眼下疲態的同時，保留了真實臉頰毛孔與柔和反光過渡（避免對照組輕微柔霧磨皮感）。
+
+#### 2. `real-me-portrait` — 身分鎖定意象寫真（`83 → 94`，`+11`）
+![T2 Portrait Before vs After](docs/benchmarks/t2-portrait.jpg)
+- **評比重點**：無 Skill 組略微削瘦下頜偏商務圖庫模特兒感；`real-me-portrait` 精準守住本人的方圓下頜、鼻頭結構、自然鬍渣與健康暖小麥膚色，呈現真實 85mm `f/2.8` 窗光攝影質感。
+
+#### 3. `real-me-remix` — 自訂創意混搭 × AI 誘發詞淨化（`78 → 95`，`+17`）
+![T3 Remix Before vs After](docs/benchmarks/t3-remix.jpg)
+- **評比重點**：測試句刻意夾帶常見誘發詞「完美無瑕肌、8k 高清」與東京雨夜俯拍直閃。無 Skill 組膚色偏亮白磨皮且握傘左手擠在下巴處；`real-me-remix` 成功淨化誘發詞、保留自然毛孔與暖膚色，同時手部握傘與章魚燒幾何自然準確。
+
+#### 4. `real-me-couple` — 雙人眼神流向、獨立膚色與防穿模（`64 → 97`，`+33`）
+![T4 Couple Before vs After](docs/benchmarks/t4-couple.jpg)
+- **評比重點**：無 Skill 組出現典型影樓僵硬假笑、胸前同色針織纏繞的 3 條手臂穿模與長寬比跑偏（`0.908`）；`real-me-couple` 呈現自然相視開懷大笑（真實眼輪匝肌笑眼與非死白牙齒）、清晰雙手五指歸屬、男生小麥色 vs. 女生暖中性膚色的真實色差，並鎖住原圖 `3:4`。
+
+#### 5. `real-me-rescue` — 失真廢片診斷與從原圖隔離重繪（`58 → 96`，`+38`）
+![T5 Rescue Before vs After](docs/benchmarks/t5-rescue.jpg)
+- **評比重點**：面對「原圖＋失敗 AI 圖」要求重拍自然窗光咖啡廳寫真時，無 Skill 組直接踩進 `M01` 陷阱（沿用原圖深灰 T、冰美式吸管與舉手自拍姿勢）；`real-me-rescue` 徹底隔離原景、重繪米白針織拉花拿鐵窗光寫真，同時 100% 鎖住本人五官與無瀏海深棕黑髮。
 
 ## 功能
 

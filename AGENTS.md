@@ -39,6 +39,7 @@ LICENSE                   MIT License
 install/
   INSTALL.md              Agent runbook (Environment A: Local CLI/IDE vs. Environment B: Web/App Memory)
   install.sh              Cross-agent shell installer (--global, --workspace, --target, --only)
+docs/benchmarks/          Synthetic persona Before/After A/B comparison strips embedded in READMEs
 skills/
   real-me-retouch/        In-place retouching (SKILL[.zh-TW].md + references/retouch-presets)
   real-me-portrait/       Editorial & concept portraits (SKILL[.zh-TW].md + 9-modules & grid references)

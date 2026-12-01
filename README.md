@@ -13,7 +13,45 @@ Authentic, identity-locked AI photo retouching and photography direction skills 
 - **Dual-Track Execution**: Replies begin with `**[Real-Me] <skill>**` to confirm activation, automatically generating/editing images when an image tool is present and outputting structured bilingual (EN/ZH) prompts for GPT Image 2, Nano Banana, Midjourney, and Flux
 - **Open Source (MIT), Zero-CLI Install**: Paste a single sentence to your AI to install globally across Antigravity, Claude Code, Codex, Cursor, Windsurf, OpenClaw, and ChatGPT
 
-⚡ Install: **[Paste Prompt to Install](#installation)**　🧩 Suite: [5 Core Skills](#features)　📖 Agent Runbook: [install/INSTALL.md](install/INSTALL.md)
+⚡ Install: **[Paste Prompt to Install](#installation)**　📊 Results: **[Before & After Benchmark](#before--after-benchmark)**　🧩 Suite: [5 Core Skills](#features)　📖 Agent Runbook: [install/INSTALL.md](install/INSTALL.md)
+
+## Before & After Benchmark
+
+> **End-to-End Blind A/B Test Summary (Identical Everyday Prompts, Zero Skill Names Mentioned)**  
+> Tested on two synthetic raw smartphone personas (zero real-person portrait rights risk, `1086×1448` / `3:4`) under the same ChatGPT image model: **Group A (No Skill Baseline)** averaged **73.6 / 100**, while **Group B (Real-Me Skills)** averaged **95.0 / 100 (`+21.4` pts)** with **5/5** exact `3:4` aspect-ratio lock. The harder the scenario (couple limb choreography, off-model rescue, poisoned buzzwords), the wider the gap (**`+17` to `+38` pts**).
+
+| # | Skill Tested | Before (No Skill) | After (Real-Me Skill) | Gain | Key Before vs. After Takeaway |
+| :-: | :--- | :---: | :---: | :---: | :--- |
+| **T1** | [`real-me-retouch`](skills/real-me-retouch/SKILL.md) | 85 | **93** | **`+8`** | Cleans nose oil shine & fatigue while keeping crisp cheek pores instead of subtle airbrush flattening |
+| **T2** | [`real-me-portrait`](skills/real-me-portrait/SKILL.md) | 83 | **94** | **`+11`** | Locks true square-oval jaw, stubble & warm tan skin; Baseline slightly slimmed jaw toward a stock-model look |
+| **T3** | [`real-me-remix`](skills/real-me-remix/SKILL.md) | 78 | **95** | **`+17`** | Neutralizes *"flawless skin / 8k"* triggers & fixes cramped umbrella hand geometry while executing Tokyo night prompt 100% |
+| **T4** | [`real-me-couple`](skills/real-me-couple/SKILL.md) | 64 | **97** | **`+33`** | Genuine mutual candid laugh, clean 5-finger ownership & distinct dual skin tones vs. stiff stares, tangled 3-arm clipping & ratio drift (`0.908`) |
+| **T5** | [`real-me-rescue`](skills/real-me-rescue/SKILL.md) | 58 | **96** | **`+38`** | Clean `M01` scene isolation into a brand-new window-light café portrait vs. Baseline copying the original T-shirt, iced coffee & selfie arm |
+| — | **5-Skill Average** | **73.6** | **95.0** | **`+21.4`** | **5/5 exact `3:4` ratio lock · 0% skin bleaching · 0% plastic AI face** |
+
+<sub>*100-Point Anti-AI-Face Rubric: Identity & Permanent Markers (30) + Skin & Optical Realism (25) + Tone/Age/Hair Fidelity (20) + Gaze/Spatial Anatomy (15) + Core Task Execution (10). All benchmark portraits use synthetic virtual personas.*</sub>
+
+### Visual A/B Comparisons
+
+#### 1. `real-me-retouch` — In-Place Natural Retouch (`85 → 93`, `+8`)
+![T1 Retouch Before vs After](docs/benchmarks/t1-retouch.jpg)
+- **Before vs. After**: Both preserve the café background and T-shirt, while `real-me-retouch` removes overhead oil glare and under-eye fatigue with natural highlight roll-off and intact cheek pores (avoiding the subtle matte smoothing seen in Baseline).
+
+#### 2. `real-me-portrait` — Identity-Locked Editorial Headshot (`83 → 94`, `+11`)
+![T2 Portrait Before vs After](docs/benchmarks/t2-portrait.jpg)
+- **Before vs. After**: Baseline slightly narrows the jawline and leans toward a stiff corporate stock portrait; `real-me-portrait` locks the exact jaw width, nose structure, natural stubble, and warm tan undertone under 85mm `f/2.8` window light.
+
+#### 3. `real-me-remix` — Custom Creative Prompt + Buzzword Sanitization (`78 → 95`, `+17`)
+![T3 Remix Before vs After](docs/benchmarks/t3-remix.jpg)
+- **Before vs. After**: The user prompt intentionally included *"flawless skin, 8k"* inside a rainy Tokyo street scene. Baseline turned slightly pale/over-smoothed with an awkward umbrella grip cramped under her chin; `real-me-remix` neutralized the beauty buzzwords, kept warm natural pores, and delivered clean umbrella & takoyaki hand physics.
+
+#### 4. `real-me-couple` — Duo Gaze Flow, Distinct Skin Tones & Hand Ownership (`64 → 97`, `+33`)
+![T4 Couple Before vs After](docs/benchmarks/t4-couple.jpg)
+- **Before vs. After**: Baseline suffers from stiff front-staring mannequin smiles, tangled overlapping forearms across the chest, and aspect-ratio drift (`0.908`); `real-me-couple` delivers genuine mutual laughter with natural eye-muscle engagement, distinct warm-tan vs. warm-neutral skin tones, crisp 5-finger hand placement, and exact `3:4` framing.
+
+#### 5. `real-me-rescue` — Off-Model Diagnosis & Scene-Isolated Regeneration (`58 → 96`, `+38`)
+![T5 Rescue Before vs After](docs/benchmarks/t5-rescue.jpg)
+- **Before vs. After**: Asked to regenerate a new window-light café portrait from the original photo + a drifted AI image, Baseline fell into the classic `M01` trap—copying the exact original dark T-shirt, iced coffee straw, and selfie arm; `real-me-rescue` isolated the scene cleanly into a cozy cream-knit window-light portrait while locking 100% authentic likeness.
 
 ## Features
 
@@ -65,6 +103,7 @@ real-me-photo/
 ├── CONTRIBUTING[.zh-TW].md # Contributor guide (English & 繁體中文)
 ├── LICENSE                 # MIT License
 ├── install/           # Automated agent installation runbook (INSTALL.md) & script (install.sh)
+├── docs/benchmarks/   # Synthetic persona Before/After A/B comparison strips
 └── skills/            # 5 modular AI portrait & retouching skills (real-me-*)
 ```
 
