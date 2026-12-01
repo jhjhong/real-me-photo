@@ -68,7 +68,7 @@ Authentic, identity-locked AI photo retouching and photography direction skills 
 
 ### ChatGPT Gemini Claude Web Setup
 
-Copy the compact router below (`1,431 chars`, safely under ChatGPT's 1,500-char limit) and paste it into your web AI for **100% automatic, zero-keyword triggering** on every photo upload:
+Copy the compact router below and paste it into your web AI for **100% automatic, zero-keyword triggering** on every photo upload:
 - **ChatGPT**: `Settings → Personalization → Custom Instructions` (or `Projects → Project Instructions`)
 - **Gemini**: `Gem Manager → New Gem → Instructions`
 - **Claude**: `Projects → New Project → Project Instructions`

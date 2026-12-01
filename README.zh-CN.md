@@ -68,7 +68,7 @@
 
 ### ChatGPT Gemini Claude 网页版一键粘贴
 
-直接复制下方 **4 点精简常驻规则（仅 725 字符，远低于 ChatGPT 1,500 字上限）**，贴到对应位置即可在每次传图时 **100% 免关键词自动生效**：
+直接复制下方 **4 点精简常驻规则**，贴到对应位置即可在每次传图时 **100% 免关键词自动生效**：
 - **ChatGPT**：`设置 → 个性化 → 自定义指令（Custom Instructions）`（或建专属 `项目 → 项目指令`）
 - **Gemini**：`Gem 管理器 → 新建 Gem → 指令（Instructions）`
 - **Claude**：`Projects → 新建项目 → 项目指令（Project Instructions）`

@@ -68,7 +68,7 @@ AI 에이전트를 위해 설계된 실제 인물 정체성 고정(Identity-Lock
 
 ### ChatGPT Gemini Claude 웹 원클릭 설정
 
-아래 **상시 경량 라우터(790자 · ChatGPT 1,500자 제한 이내)**를 복사해 붙여넣기만 하면 사진을 올릴 때마다 **키워드 없이 100% 자동 호출**됩니다:
+아래 **상시 경량 라우터**를 복사해 붙여넣기만 하면 사진을 올릴 때마다 **키워드 없이 100% 자동 호출**됩니다:
 - **ChatGPT**: `설정 → 개인 맞춤 설정 → 맞춤형 지침(Custom Instructions)` (또는 `프로젝트 → 프로젝트 지침`)
 - **Gemini**: `Gem 관리자 → 새 Gem → 지침(Instructions)`
 - **Claude**: `Projects → 새 프로젝트 → 프로젝트 지침(Project Instructions)`
