@@ -22,7 +22,7 @@
 
 - **身分角色**：年輕女性／男性、創業家、設計師、運動創作者、職場專業人士、都市旅人
 - **整體氣質**：自然鬆弛、克制冷靜、幹練專業、親和溫柔、高級疏離、俏皮靈動、沉穩成熟
-- **表情狀態（拒絕商業假笑）**：平靜帶淡淡笑意、閉眼輕笑、忍不住笑出來、被逗笑後的自然大笑、輕微害羞、安靜放鬆、若有所思但溫柔
+- **表情狀態（拒絕商業假笑與皮笑肉不笑）**：平靜帶淡淡笑意、閉眼輕笑、忍不住笑出來、被逗笑後的自然大笑（微笑時眼輪匝肌與蘋果肌自然連動）、輕微害羞、安靜放鬆、若有所思但溫柔
 
 ---
 
@@ -79,17 +79,21 @@
 
 ---
 
-## 模組 8 & 9：真實感細節落點與負面限制項
+## 模組 8 & 9：真實感細節落點、負面限制與 AI 臉誘發詞淨化
 
 - **真實感落點（Realism Details）**：
-  - 皮膚：`natural skin texture, subtle pores`（自然皮膚紋理、細微毛孔）
-  - 眼睛：`realistic catchlights, focused gaze`（真實眼神光、專注目光）
+  - 皮膚與永久特徵：`natural skin texture, subtle pores, intact moles/dimples and natural lip texture`（自然皮膚紋理、細微毛孔、保留原生痣／酒窩與自然唇紋）
+  - 眼睛與表情：`environment-matched realistic catchlights, natural off-white sclera and teeth, genuine eye-muscle engagement when smiling`（與環境光源一致的自然眼神光、非死白眼白與牙齒、微笑時眼輪匝肌真實連動）
   - 頭髮：`natural flyaway hairs`（自然微碎髮）
   - 布料：`real fabric texture`（真實布料紋理）
   - 背景：`optical bokeh, not artificial blur`（光學散景而非假模糊）
   - 高光與臉部：`natural highlight roll-off, slight facial asymmetry, not over-retouched`
 - **固定負面限制（Negative Constraints）**：
-  `no AI fake face, no plastic skin, no over-retouched skin, no westernized facial features, no influencer look, no excessive bokeh, no unnatural catchlights, no distorted hands`
+  `no AI fake face, no plastic or waxy skin, no over-retouched skin, no artificial skin bleaching, no uncanny mirror symmetry, no artificial juvenilization or over-filled cosmetic look, no over-sharpened CG irises, no westernized facial features, no influencer look, no excessive bokeh, no mismatched catchlights, no distorted hands`
+- **AI 臉誘發詞淨化規則（送給生圖模型前務必轉譯）**：
+  - 避免寫「美女／帥哥／網紅感／洋娃娃臉」-> 改寫為觀察到的 10 點五官骨相與真實氣質。
+  - 避免寫「完美無瑕肌／零毛孔／磨皮美顏／flawless porcelain skin」-> 改寫為 `natural skin texture, subtle pores, smooth highlight roll-off`。
+  - 避免寫「高清精緻／8k masterpiece／hyper-detailed」-> 改寫為具體焦段（`50mm/85mm`）、光線方向與自然光學景深。
 
 ---
 

@@ -22,10 +22,10 @@ When translating a user's natural language request into a high-precision portrai
 
 - **Temperament Options (氣質)**:
   - `natural and relaxed (自然鬆弛)` | `restrained and calm (克制冷靜)` | `sharp and professional (幹練專業)` | `warm and gentle (親和溫柔)` | `editorial aloofness (高級疏離)` | `playful and spirited (俏皮靈動)`
-- **Expression Rhythm (表情狀態 — 避免單一商業假笑)**:
+- **Expression Rhythm (表情狀態 — 避免單一商業假笑與皮笑肉不笑)**:
   - `calm gaze with a faint hint of a smile (平靜帶淡淡笑意)`
   - `eyes gently closed in a soft laugh (閉眼輕笑)`
-  - `candid burst of laughter as if just amused (被逗笑後的自然笑意)`
+  - `candid burst of laughter as if just amused, genuine eye-muscle crinkle and cheek lift (被逗笑後的自然笑意，眼輪匝肌自然連動)`
   - `thoughtful and gentle looking slightly off-camera (若有所思但溫柔)`
 - **Makeup Systems (妝容體系 — 整組保持統一)**:
   - **Clean Native (清透原生感)**: Minimal base, natural brow texture, hydrated matte lips, raw skin texture.
@@ -90,12 +90,16 @@ Always specify **source + softness + direction + eye catchlight**:
 
 ---
 
-## Module 8 & 9: Realism Landmarks & Negative Constraints (真實感細節與負面限制)
+## Module 8 & 9: Realism Landmarks, Negative Constraints & Buzzword Sanitization (真實感細節、負面限制與 AI 臉誘發詞淨化)
 
 - **Realism Landmarks**:
-  `natural skin texture, subtle pores, realistic catchlights, focused gaze, natural flyaway hairs, real fabric texture, optical bokeh (not artificial blur), natural highlight roll-off, slight facial asymmetry, not over-retouched`
+  `natural skin texture, subtle pores, intact permanent moles/dimples and natural lip lines, environment-matched realistic catchlights, natural off-white sclera and teeth, genuine eye-muscle engagement when smiling, natural flyaway hairs, real fabric texture, optical bokeh (not artificial blur), natural highlight roll-off, slight facial asymmetry, not over-retouched`
 - **Core Negative Constraints**:
-  `no AI fake face, no plastic skin, no over-retouched skin, no westernized facial features, no generic influencer look, no excessive bokeh, no unnatural catchlights, no distorted hands`
+  `no AI fake face, no plastic or waxy skin, no over-retouched skin, no artificial skin bleaching, no uncanny mirror symmetry, no artificial juvenilization or over-filled cosmetic look, no over-sharpened CG irises, no westernized facial features, no generic influencer look, no excessive bokeh, no mismatched catchlights, no distorted hands`
+- **AI-Face Trigger Buzzword Sanitization (Strip Before Sending to Image Model)**:
+  - Never pass `"beautiful woman / handsome man / 美女 / 帥哥 / 網紅感 / doll-like"` -> replace with the observed 10-point facial identity + temperament.
+  - Never pass `"flawless porcelain skin / 完美無瑕肌 / 磨皮美顏 / 零毛孔"` -> replace with `natural skin texture, subtle pores, smooth highlight roll-off`.
+  - Never pass `"8k masterpiece / hyper-detailed / 高清精緻"` -> replace with concrete focal length (`50mm/85mm`), lighting direction, and organic optical depth.
 
 ---
 
