@@ -32,12 +32,14 @@ description: >-
 ### 步驟 1：建立「不可打破的本人身分錨點基底」
 
 觀察使用者上傳的照片，提取唯一不可被覆蓋的本人特徵：
-1. **10 點五官骨相錨點**：
-   - 臉型、五官比例、眉眼結構、眼型、鼻樑與鼻頭、唇形、下頜線、膚色、年齡感、髮際線、整體氣質。
+1. **10 點五官骨相錨點與永久特徵**：
+   - 臉型、五官比例、眉眼結構、眼型、鼻樑與鼻頭、唇形、下頜線、原生膚色基調（絕不漂白）、真實年齡感（絕不幼態化）、髮際線、整體氣質。
+   - **預設**完整保留永久個人辨識點：原生痣／胎記、自然雀斑、酒窩、自然左右臉微不對稱、自然唇紋與非死白的眼白與牙齒色澤。
+   - **使用者自訂特徵修改優先前提**：除非使用者在自己的自訂 Prompt 中特別提到要針對特定個人特徵做修改或優化（例如淡化雀斑、修掉某顆痣、提亮膚色或更換髮型／妝容），否則一律維持本技能的反 AI 臉檢查與鎖臉優化；若使用者有明確指定，則**僅放行該項指定調整**，其餘未提及特徵仍嚴格維持本人原貌。
 2. **髮型 3 變數基礎**（除非使用者的 Prompt 明確要求更換髮型或髮色）：
    - 保持原圖的頭髮長度體系（短／中長／長）、有無瀏海屬性，以及自然有層次的髮色（若原圖為黑髮，處理為具光澤與髮絲細節的深棕黑／黑茶色，避免純黑死黑成團）。
-3. **防網紅化與真實肌膚底線**：
-   - 強制保留：`自然皮膚紋理、細微毛孔（natural skin texture, subtle pores）、真實眼神光（realistic catchlights）；不要把人物變成陌生人、不要歐美化、不要網紅臉、不要過度美顏磨皮、不要塑膠皮膚`。
+3. **防 AI 臉與真實肌膚底線**：
+   - 強制保留：`自然皮膚紋理、細微毛孔（natural skin texture, subtle pores）、與環境光源一致的自然眼神光（environment-matched catchlights）、微笑時眼輪匝肌自然連動、自然微不對稱；不要把人物變成陌生人、不要歐美化、不要網紅臉、不要漂白成假白冷白皮、不要幼態化或醫美充氣感、不要強制鏡像對稱、不要過度美顏磨皮、不要塑膠皮膚或過度銳化 CG 瞳孔`。
 
 ### 步驟 2：100% 依附並銜接使用者的原始 Prompt 指令
 
@@ -50,7 +52,9 @@ description: >-
    - **預設以使用者上傳的照片版式及格式為主（不限定拼貼或比例）**：若使用者的 Prompt 未特別指定版式或長寬比，預設維持上傳原圖的版式、格式與長寬比例（不擅自改為拼貼或變動比例）；若使用者在 Prompt 中有明確指定（例如指定 `1:1 正方形` 或特定排版），則嚴格依使用者的指令執行。
    - 完整保留使用者指定的機位角度、人物佔比、留白方式、特殊透視比例與場景細節。
    - **防失真緩衝處理**：當使用者的 Prompt 含有較強烈的風格詞或特殊透視要求時，請參考 [creative-props-and-vibes.md](./references/creative-props-and-vibes.md) 的原則，在保留使用者要求的視覺效果同時，補上**「光學相機透視與真實人類五官結構不變形」**的約束，避免 AI 因為特殊風格詞而把臉畫成卡通或假人。
-3. **按需補充（僅在使用者只給簡短詞彙時）**：
+3. **淨化 AI 臉誘發詞但不改動使用者風格**：
+   - 若使用者貼上的 Prompt 內含有容易誘發公版假臉的空泛詞（如「美女／帥哥／完美無瑕肌／磨皮美顏／flawless porcelain skin／doll-like／8k masterpiece」），僅將**那些容易造成假臉的膚質／審美空泛詞**溫和替換為鎖臉與自然肌膚微紋理描述，使用者指定的場景、道具、構圖與整體風格 100% 原封不動保留。
+4. **按需補充（僅在使用者只給簡短詞彙時）**：
    - 若使用者已經給了完整詳細的 Prompt，**保持其原始描述結構不變**。
    - 只有當使用者只給了極簡短的一兩個詞（且希望你幫忙豐富畫面）時，才適度補充光影與材質細節。
 
@@ -63,29 +67,29 @@ description: >-
 請以使用者上傳的照片作為人物身分依據，並嚴格依照以下指定的畫面與風格指令產生影像：
 
 【一、本人真實身分特徵鎖定（核心底線）】
-- 五官與骨相：請嚴格保留上傳照片中人物的真實身分特徵，包括臉型、五官比例、眉眼結構、眼睛、鼻子、嘴唇、下頜線、膚色、年齡感、髮際線與整體氣質（{若已觀察照片，填入具體五官特徵}）。生成結果必須清楚看起來是原圖本人，不要變成陌生人，不要歐美化，不要網紅臉化，不要生成 AI 假臉。
-- 原圖特徵去留：{依使用者原始 Prompt 判斷：預設保持本人頭髮長度體系、有無瀏海屬性與自然髮絲層次；若使用者要求保留原圖服裝、配件或表情，則完整鎖定並自然延展；若未要求保留原圖背景或服裝，則不保留原圖背景環境}。
+- 五官與永久特徵：請嚴格保留上傳照片中人物的真實身分特徵，包括臉型、五官比例、眉眼結構、眼睛、鼻子、嘴唇、下頜線、原生膚色基調、真實年齡感、髮際線與整體氣質（{若已觀察照片，填入具體五官與原生痣／酒窩等永久特徵}）；保留自然左右臉微不對稱、自然唇紋、真實眼下過渡與非死白的眼白與牙齒色澤。生成結果必須清楚看起來是原圖本人，不要變成陌生人，不要歐美化，不要網紅臉化，不要漂白成假白冷白皮，不要幼態化或醫美充氣感，不要生成 AI 假臉。
+- 原圖特徵去留：{依使用者原始 Prompt 判斷：預設保持本人頭髮長度體系、有無瀏海屬性與自然髮絲層次（避免純黑死黑）；若使用者要求保留原圖服裝、配件或表情，則完整鎖定並自然延展；若未要求保留原圖背景或服裝，則不保留原圖背景環境}。
 
 【二、使用者指定風格與畫面指令（完全依附使用者原始 Prompt）】
 {原封不動保留並執行使用者輸入的 Prompt 說明，包含畫面比例、鏡頭位置、背景環境、構圖佔比、特殊透視比例、人物動作、表情、服裝配件與光影要求}
 
-【三、真實人像不失真約束】
-在完整實現上述使用者指定構圖、透視與風格的前提下，請確保人物臉部維持真實人類骨相結構、自然皮膚肌理與細微毛孔（natural skin texture, subtle pores）、清澈真實眼神光（realistic catchlights）與真實布料/環境光影；避免因特殊視角或風格設定而導致五官扭曲失真、塑膠皮膚（no plastic skin）或卡通假人感。
+【三、真實人像與反 AI 臉不失真約束】
+在完整實現上述使用者指定構圖、透視與風格的前提下，請確保人物臉部維持真實人類骨相結構、自然皮膚肌理、細微毛孔與柔和真實高光過渡（natural skin texture, subtle pores, smooth highlight roll-off）、與環境光源一致的自然眼神光（environment-matched catchlights）、微笑時眼輪匝肌自然連動與真實布料／環境光影；避免因特殊視角或風格設定而導致五官扭曲失真、塑膠或打蠟皮膚（no plastic or waxy skin）、過度鏡像對稱、過度銳化 CG 瞳孔或卡通假人感。
 ```
 
 #### 英文組裝模板
 ```markdown
 Use the uploaded photo as the authoritative identity reference and execute the user's custom prompt instructions below:
 
-[1. Unbreakable Facial Identity Lock]
-Strictly preserve the subject's authentic facial identity from the uploaded photo: face shape, facial proportions, brow-and-eye structure, eyes, nose, lips, jawline, skin tone, perceived age, hairline, and personal aura ({insert observed traits if photo is provided}). The face must remain 100% recognizable as the real person—no stranger swap, no generic influencer look, no westernized facial drift, no AI fake face.
-- Selective Retention: {Keep original hair length tier, bangs attribute, and natural hair texture unless overridden by user; if the user's prompt asks to retain original clothing, accessories, or expression, lock and naturally extend them; discard original background unless requested}.
+[1. Unbreakable Facial Identity & Permanent Traits Lock]
+Strictly preserve the subject's authentic facial identity from the uploaded photo: face shape, facial proportions, brow-and-eye structure, eyes, nose, lips, jawline, native skin undertone, perceived age, hairline, and personal aura ({insert observed traits plus permanent moles, freckles, or dimples if photo is provided}). Keep natural slight facial asymmetry, natural lip texture, realistic under-eye transitions, and natural off-white sclera and teeth. The face must remain 100% recognizable as the real person—no stranger swap, no generic influencer look, no westernized facial drift, no artificial skin bleaching, no juvenilization or over-filled cosmetic look, no AI fake face.
+- Selective Retention: {Keep original hair length tier, bangs attribute, and dimensional non-dead-black hair texture unless overridden by user; if the user's prompt asks to retain original clothing, accessories, or expression, lock and naturally extend them; discard original background unless requested}.
 
 [2. User-Defined Style, Scene & Composition Instructions]
 {Insert and preserve the user's exact prompt instructions: aspect ratio, camera angle, perspective, framing, background, lighting, pose, wardrobe, props, and mood}
 
-[3. Photorealistic Likeness Guardrails]
-While fulfilling all of the user's stylistic and compositional instructions above, maintain natural skin texture, subtle pores, realistic catchlights, and believable lighting/fabric textures on the subject so the facial identity never degrades into plastic skin or off-model distortion.
+[3. Photorealistic Anti-AI-Face Guardrails]
+While fulfilling all of the user's stylistic and compositional instructions above, maintain natural skin texture, subtle pores, smooth highlight roll-off, environment-matched realistic catchlights, genuine eye-muscle engagement when smiling, and believable lighting/fabric textures on the subject—avoiding plastic or waxy skin, uncanny mirror symmetry, over-sharpened CG irises, or off-model distortion.
 ```
 
 ### 步驟 4：雙軌執行輸出（Dual-Track Execution）

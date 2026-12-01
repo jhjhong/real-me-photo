@@ -24,6 +24,10 @@ Never force a pre-defined style onto the user. Instead, adapt the identity-lock 
 - **Detailed User Prompt**: If the user pastes a complete, structured prompt, preserve their scene, framing, ratio, lighting, and style instructions verbatim—only injecting the 10-point facial identity & realism guardrails.
 - **Brief User Keywords**: Only when the user gives a short, open-ended idea and wants creative elaboration should you draw from the optional vocabulary bank below.
 
+### Rule D: Neutralizing AI-Face Trigger Buzzwords in Pasted Prompts (`淨化貼上 Prompt 中的 AI 臉誘發詞`)
+- Many online prompts contain generic beauty/rendering buzzwords (`"beautiful woman / handsome man / 美女 / 帥哥 / flawless porcelain skin / 完美無瑕肌 / 磨皮美顏 / doll-like / 8k masterpiece"`) that pull diffusion models toward an average AI face.
+- **Surgical Replacement (Respecting Explicit Per-Feature Edits)**: Replace *only* generic unspecific skin/beauty trigger tokens with identity-locked photographic realism anchors (`natural skin texture, subtle pores, intact permanent moles/dimples, slight facial asymmetry, environment-matched catchlights`), while leaving 100% of the user's scene, props, framing, lighting, aesthetic—**and any explicit modification/optimization the user specifically requested for a particular personal feature**—intact.
+
 ---
 
 ## 2. Optional Creative Vocabulary Bank (Only Use When User Requests Elaboration)
