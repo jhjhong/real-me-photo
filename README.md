@@ -11,7 +11,7 @@ Authentic, identity-locked AI photo retouching and photography direction skills 
 - **True Facial Likeness & Anti-AI-Face Guardrails**: Built on a 10-Point Identity Anchor + Permanent Marker Preservation (moles, dimples, slight asymmetry, native skin undertone without bleaching, environment-matched catchlights) + 3-Variable Hairstyle Rule + AI-face buzzword sanitization—applied by default unless your custom prompt explicitly asks to modify or optimize a specific personal feature
 - **5 Modular Skills with Zero-Keyword Auto-Routing**: Cleanly separated into Rescue (`P1`), Couple (`P2`), Retouch (`P3`), Remix (`P4`), and Portrait (`P5`)—automatically routed and composable via everyday conversation without needing to memorize any skill name (plus a compact always-on payload in [install/INSTALL.md](install/INSTALL.md) for ChatGPT Memory / Custom Instructions / Claude Projects / Gemini Gems)
 - **Dual-Track Execution**: Replies begin with `**[Real-Me] <skill>**` to confirm activation, automatically generating/editing images when an image tool is present and outputting structured bilingual (EN/ZH) prompts for GPT Image 2, Nano Banana, Midjourney, and Flux
-- **Open Source (MIT), Zero-CLI Install**: Paste a single sentence to your AI to install globally across Antigravity, Claude Code, Codex, Cursor, Windsurf, OpenClaw, and ChatGPT
+- **Open Source (MIT), Zero-CLI Install**: Paste a single sentence to your AI to install globally across Antigravity, Claude Code, Codex, Windsurf, OpenClaw, and ChatGPT
 
 ⚡ Install: **[Paste Prompt to Install](#installation)**　📊 Results: **[Before & After Benchmark](#before--after-benchmark)**　🧩 Suite: [5 Core Skills](#features)　📖 Agent Runbook: [install/INSTALL.md](install/INSTALL.md)
 
@@ -66,7 +66,7 @@ Authentic, identity-locked AI photo retouching and photography direction skills 
 
 ## Installation
 
-- **Paste a Prompt to Your AI Agent (Recommended, Zero-CLI)**: Copy and paste this line into your AI (ChatGPT, Claude Code, Codex, Antigravity, Cursor, etc.) to install automatically:
+- **Paste a Prompt to Your AI Agent (Recommended, Zero-CLI)**: Copy and paste this line into your AI (ChatGPT, Claude Code, Codex, Antigravity, Windsurf, etc.) to install automatically:
   ```text
   Fetch and follow the instructions in https://raw.githubusercontent.com/jhjhong/real-me-photo/main/install/INSTALL.md to install real-me-photo globally for me.
   ```
@@ -74,7 +74,7 @@ Authentic, identity-locked AI photo retouching and photography direction skills 
   ```text
   Please install real-me-photo (https://github.com/jhjhong/real-me-photo.git): clone it to a temporary folder, run `bash install/install.sh --global`, verify that real-me-retouch, real-me-portrait, real-me-remix, real-me-couple, and real-me-rescue are installed, clean up the temp folder, and summarize how I can use them via natural language.
   ```
-- **One-Line Shell Installer**: Run [install/install.sh](install/install.sh), which auto-detects `~/.gemini/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.cursor/skills`:
+- **One-Line Shell Installer**: Run [install/install.sh](install/install.sh), which auto-detects `~/.gemini/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.agents/skills`:
   ```bash
   git clone https://github.com/jhjhong/real-me-photo.git /tmp/real-me-photo && bash /tmp/real-me-photo/install/install.sh --global && rm -rf /tmp/real-me-photo
   ```

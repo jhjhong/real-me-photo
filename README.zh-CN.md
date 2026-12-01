@@ -11,7 +11,7 @@
 - **拒绝陌生 AI 网红脸**：内建 10 点五官气质锚点＋永久个人特征保留（原生痣、酒窝、微不对称、原生肤色不漂白、与环境光源一致的眼神光）＋发型 3 变量原则＋AI 脸诱发词净化机制——**除非你的自定义 Prompt 明确指定要修改或优化某项个人特征**，否则默认全程维持 Skills 的反 AI 脸检查与真实感保护
 - **五大模块化 Skills（免记技能名・优先级自动路由）**：内建 `P1 失真修复 → P2 双人情侣 → P3 原图修图 → P4 创意混搭 → P5 意象写真` 确定性自动路由，日常自然语言即可精准触发与组合（[install/INSTALL.md](install/INSTALL.md) 另附精简常驻路由规则，支持 ChatGPT 记忆／Custom Instructions、Claude Projects 与 Gemini Gems）
 - **双轨自动适配输出**：回复首行固定显示 `**[Real-Me] <skill>**` 确认技能生效；环境有生图工具时直接出图并附上 Prompt，纯对话环境自动输出中英双语结构化提示词（适用 GPT Image 2、Nano Banana、Midjourney、Flux）
-- **开源（MIT）、零命令安装**：把一段话发给 AI 就能自动装好，支持 Antigravity、Claude Code、Codex、Cursor、Windsurf、OpenClaw 与 ChatGPT
+- **开源（MIT）、零命令安装**：把一段话发给 AI 就能自动装好，支持 Antigravity、Claude Code、Codex、Windsurf、OpenClaw 与 ChatGPT
 
 ⚡ 安装：**[粘贴 Prompt 自动安装](#安装)**　📊 实测：**[Before vs. After 对照评分](#实测对照与评分before-vs-after)**　🧩 技能列表：[五大 Skills](#功能)　📖 自动安装规范：[install/INSTALL.md](install/INSTALL.md)
 
@@ -66,7 +66,7 @@
 
 ## 安装
 
-- **直接粘贴 Prompt 让 AI 自动安装（推荐，零命令）**：复制下面这段话发给你的 AI（ChatGPT、Claude Code、Codex、Antigravity、Cursor 等），AI 就会自动完成全局安装或写入记忆：
+- **直接粘贴 Prompt 让 AI 自动安装（推荐，零命令）**：复制下面这段话发给你的 AI（ChatGPT、Claude Code、Codex、Antigravity、Windsurf 等），AI 就会自动完成全局安装或写入记忆：
   ```text
   请读取并按照 https://raw.githubusercontent.com/jhjhong/real-me-photo/main/install/INSTALL.md 的步骤，帮我将 real-me-photo 全局安装到我的环境中。
   ```
@@ -74,7 +74,7 @@
   ```text
   请帮我自动安装 real-me-photo（https://github.com/jhjhong/real-me-photo.git）：请 clone 到临时目录并执行 `bash install/install.sh --global`，确认 real-me-retouch、real-me-portrait、real-me-remix、real-me-couple、real-me-rescue 五个 Skills 安装完成后删除临时目录，并向我汇报自然语言调用方式。
   ```
-- **终端一键脚本安装**：执行 [install/install.sh](install/install.sh)，自动检测 `~/.gemini/skills`、`~/.claude/skills`、`~/.codex/skills`、`~/.cursor/skills`：
+- **终端一键脚本安装**：执行 [install/install.sh](install/install.sh)，自动检测 `~/.gemini/skills`、`~/.claude/skills`、`~/.codex/skills`、`~/.agents/skills`：
   ```bash
   git clone https://github.com/jhjhong/real-me-photo.git /tmp/real-me-photo && bash /tmp/real-me-photo/install/install.sh --global && rm -rf /tmp/real-me-photo
   ```

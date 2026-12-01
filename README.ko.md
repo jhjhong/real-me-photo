@@ -11,7 +11,7 @@ AI 에이전트를 위해 설계된 실제 인물 정체성 고정(Identity-Lock
 - **가짜 AI 인플루언서 얼굴 철저 방지**: 10대 이목구비·분위기 앵커 + 영구 개인 특징 보존(점·보조개·자연스러운 미세 비대칭·인위적 표백 없는 원래 피부톤·환경광과 일치하는 캐치라이트) + 헤어스타일 3변수 원칙 + AI 얼굴 유발 키워드 정화 내장——**사용자 커스텀 프롬프트에서 특정 개인 특징의 수정·최적화를 명시하지 않는 한**, 기본적으로 Skills의 반 AI 얼굴 점검과 원본 정체성 보호를 유지합니다
 - **5가지 모듈형 Skills (스킬명 암기 불필요 · 우선순위 자동 라우팅)**: `P1 왜곡 복구 → P2 커플 → P3 원본 보정 → P4 리믹스 → P5 콘셉트 화보`의 결정적 우선순위 자동 라우팅을 내장해 스킬 이름을 말하지 않아도 일상 자연어로 정확히 자동 호출·조합 가능 ([install/INSTALL.md](install/INSTALL.md)에 ChatGPT Memory/Custom Instructions, Claude Projects, Gemini Gems용 상시 경량 라우터 수록)
 - **듀얼 트랙 자동 출력**: 응답 첫 줄에 `**[Real-Me] <skill>**`을 표시해 스킬 활성화를 즉시 확인. 이미지 생성 도구가 있는 환경에서는 즉시 이미지를 생성하고, GPT Image 2, Nano Banana, Midjourney, Flux용 구조화 프롬프트를 함께 제공
-- **오픈소스(MIT), 무명령어 설치**: 문장 한 줄만 AI에게 붙여넣으면 Antigravity, Claude Code, Codex, Cursor, Windsurf, OpenClaw, ChatGPT에 자동 설치
+- **오픈소스(MIT), 무명령어 설치**: 문장 한 줄만 AI에게 붙여넣으면 Antigravity, Claude Code, Codex, Windsurf, OpenClaw, ChatGPT에 자동 설치
 
 ⚡ 설치: **[프롬프트 붙여넣기로 자동 설치](#설치)**　📊 실측: **[Before vs. After 비교 및 점수](#before--after-실측-벤치마크)**　🧩 스킬 목록: [5대 핵심 Skills](#기능)　📖 자동 설치 명세: [install/INSTALL.md](install/INSTALL.md)
 
@@ -66,7 +66,7 @@ AI 에이전트를 위해 설계된 실제 인물 정체성 고정(Identity-Lock
 
 ## 설치
 
-- **AI에게 프롬프트를 붙여넣어 자동 설치 (권장, 무명령어)**: 아래 문장을 복사해 사용 중인 AI(Antigravity, Claude Code, Codex, Cursor, Windsurf, OpenClaw, ChatGPT 등)에 붙여넣으면 자동으로 전역 설치 또는 메모리 등록이 완료됩니다:
+- **AI에게 프롬프트를 붙여넣어 자동 설치 (권장, 무명령어)**: 아래 문장을 복사해 사용 중인 AI(Antigravity, Claude Code, Codex, Windsurf, OpenClaw, ChatGPT 등)에 붙여넣으면 자동으로 전역 설치 또는 메모리 등록이 완료됩니다:
   ```text
   https://raw.githubusercontent.com/jhjhong/real-me-photo/main/install/INSTALL.md 의 절차를 읽고 따라 내 환경에 real-me-photo를 전역 설치해 주세요.
   ```
@@ -74,7 +74,7 @@ AI 에이전트를 위해 설계된 실제 인물 정체성 고정(Identity-Lock
   ```text
   real-me-photo(https://github.com/jhjhong/real-me-photo.git)를 설치해 주세요: 임시 폴더에 clone한 뒤 `bash install/install.sh --global`을 실행하고, real-me-retouch, real-me-portrait, real-me-remix, real-me-couple, real-me-rescue 5개 스킬이 설치된 것을 확인한 후 임시 폴더를 삭제하고 자연어 사용법을 요약해 주세요.
   ```
-- **원라인 셸 설치 스크립트**: [install/install.sh](install/install.sh)를 실행하면 `~/.gemini/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.cursor/skills`를 자동 감지합니다:
+- **원라인 셸 설치 스크립트**: [install/install.sh](install/install.sh)를 실행하면 `~/.gemini/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`를 자동 감지합니다:
   ```bash
   git clone https://github.com/jhjhong/real-me-photo.git /tmp/real-me-photo && bash /tmp/real-me-photo/install/install.sh --global && rm -rf /tmp/real-me-photo
   ```

@@ -11,7 +11,7 @@
 - **拒絕陌生 AI 網紅臉**：內建 10 點五官氣質錨點＋永久個人特徵保留（原生痣、酒窩、微不對稱、原生膚色不漂白、與環境光源一致的眼神光）＋髮型 3 變數原則＋AI 臉誘發詞淨化機制——**除非你的自訂 Prompt 明確指定要修改或優化某項個人特徵**，否則預設全程維持 Skills 的反 AI 臉檢查與真實感保護
 - **五大模組化 Skills（免記技能名・優先級自動路由）**：內建 `P1 失真修復 → P2 雙人情侶 → P3 原圖修圖 → P4 創意混搭 → P5 意象寫真` 確定性自動路由，日常自然語言即可精準觸發與組合（[install/INSTALL.md](install/INSTALL.md) 另附精簡常駐路由規則，支援 ChatGPT 記憶／Custom Instructions、Claude Projects 與 Gemini Gems）
 - **雙軌自動適配輸出**：回覆首行固定顯示 `**[Real-Me] <skill>**` 確認技能生效；環境有生圖工具時直接出圖並附上 Prompt，純對話環境自動輸出中英雙語結構化提示詞（適用 GPT Image 2、Nano Banana、Midjourney、Flux）
-- **開源（MIT）、零指令安裝**：把一段話貼給 AI 就能自動裝好，支援 Antigravity、Claude Code、Codex、Cursor、Windsurf、OpenClaw 與 ChatGPT
+- **開源（MIT）、零指令安裝**：把一段話貼給 AI 就能自動裝好，支援 Antigravity、Claude Code、Codex、Windsurf、OpenClaw 與 ChatGPT
 
 ⚡ 安裝：**[貼上 Prompt 自動安裝](#安裝)**　📊 實測：**[Before vs. After 對照評分](#實測對照與評分before-vs-after)**　🧩 技能列表：[五大 Skills](#功能)　📖 自動安裝規範：[install/INSTALL.md](install/INSTALL.md)
 
@@ -66,7 +66,7 @@
 
 ## 安裝
 
-- **直接貼上 Prompt 讓 AI 自動安裝（推薦，零指令）**：複製下面這段話貼給你的 AI（Antigravity、Claude Code、Codex、Cursor、Windsurf、OpenClaw、ChatGPT 等），AI 就會自動完成全域安裝或寫入記憶：
+- **直接貼上 Prompt 讓 AI 自動安裝（推薦，零指令）**：複製下面這段話貼給你的 AI（Antigravity、Claude Code、Codex、Windsurf、OpenClaw、ChatGPT 等），AI 就會自動完成全域安裝或寫入記憶：
   ```text
   請讀取並依照 https://raw.githubusercontent.com/jhjhong/real-me-photo/main/install/INSTALL.md 的步驟，幫我將 real-me-photo 全域安裝到我的環境中。
   ```
@@ -74,7 +74,7 @@
   ```text
   請幫我自動安裝 real-me-photo（https://github.com/jhjhong/real-me-photo.git）：請 clone 到暫存目錄並執行 `bash install/install.sh --global`，確認 real-me-retouch、real-me-portrait、real-me-remix、real-me-couple、real-me-rescue 五個 Skills 安裝完成後刪除暫存目錄，並向我回報自然語言呼叫方式。
   ```
-- **終端機一鍵腳本安裝**：執行 [install/install.sh](install/install.sh)，自動偵測 `~/.gemini/skills`、`~/.claude/skills`、`~/.codex/skills`、`~/.cursor/skills`：
+- **終端機一鍵腳本安裝**：執行 [install/install.sh](install/install.sh)，自動偵測 `~/.gemini/skills`、`~/.claude/skills`、`~/.codex/skills`、`~/.agents/skills`：
   ```bash
   git clone https://github.com/jhjhong/real-me-photo.git /tmp/real-me-photo && bash /tmp/real-me-photo/install/install.sh --global && rm -rf /tmp/real-me-photo
   ```

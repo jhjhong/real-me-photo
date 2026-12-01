@@ -8,7 +8,7 @@
 
 - **生圖失真／不像本人回報**：開 Issue 時請註明使用的生圖環境（如 ChatGPT / GPT Image 2、Nano Banana、Midjourney、Flux）、觸發的技能標記（如 `**[Real-Me] real-me-portrait**`）、你輸入的原始 Prompt，以及觸發了 [12 模組翻車檢查表](skills/real-me-rescue/references/diagnostic-checklist.zh-TW.md) 中的哪種症狀（`M01–M12`）。**請勿在公開 Issue 上傳未經授權或含敏感個資的私人照片。**
 - **新增攝影配方／分鏡模板**：想新增底片色調、光位配方或雙人互動姿勢，建議先開 Issue 討論要歸入哪個 Skill 的 `references/`，確定方向再動手。
-- **安裝腳本與跨平台相容性**：若在特定 Agent（Antigravity、Claude Code、Codex、Cursor、Windsurf、OpenClaw）安裝失敗，請附上作業系統、Shell 環境與終端機輸出訊息。
+- **安裝腳本與跨平台相容性**：若在特定 Agent（Antigravity、Claude Code、Codex、Windsurf、OpenClaw）安裝失敗，請附上作業系統、Shell 環境與終端機輸出訊息。
 - **翻譯與文件修正**：說明是哪一個語言檔案（`README*.md` 或 `*.zh-TW.md`）與修改段落。
 
 ## 驗證與測試指令

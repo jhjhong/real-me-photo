@@ -1,6 +1,6 @@
 # AGENTS.md — working on Real-Me Photo (留覓)
 
-Instructions for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilot…) and for humans who want the short version.
+Instructions for AI coding agents (Antigravity, Claude Code, Codex, Windsurf, Copilot…) and for humans who want the short version.
 The long-form contributor guide is [CONTRIBUTING.md](CONTRIBUTING.md) ([繁體中文](CONTRIBUTING.zh-TW.md)). User-facing documentation lives in [README.md](README.md) ([繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)).
 
 ## What this is

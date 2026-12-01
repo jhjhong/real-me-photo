@@ -11,7 +11,7 @@ AIエージェント向けに設計された、本人の顔立ちを厳密に保
 - **量産型AI顔を徹底排除**：10項目の顔立ちアンカー＋固有の永久特徴保持（ほくろ・えくぼ・自然な微非対称・白浮きさせない本来の肌色・環境光と一致するキャッチライト）＋ヘアスタイル3変数ルール＋AI顔誘発ワード浄化を内蔵——**カスタムプロンプトで特定の個人特徴の修正・最適化を明示しない限り**、デフォルトでSkillsの反AI顔チェックと本人らしさ保護を維持します
 - **5つのモジュール式Skills（スキル名不要・優先度自動ルーティング）**：`P1 レスキュー → P2 カップル → P3 レタッチ → P4 リミックス → P5 ポートレート` の確定的な優先度ルーティングを内蔵し、スキル名を覚えなくても日常の自然言語で正確に自動起動＆組み合わせ可能（[install/INSTALL.md](install/INSTALL.md) には ChatGPT Memory／Custom Instructions・Claude Projects・Gemini Gems 用の常駐コンパクトルールも収録）
 - **デュアルトラック出力**：回答の1行目に `**[Real-Me] <skill>**` を表示して稼働を明示。画像生成ツールがある環境では直接画像を生成しつつ、GPT Image 2、Nano Banana、Midjourney、Flux向けの構造化プロンプトを併記
-- **オープンソース（MIT）・コマンド不要インストール**：1行の文章をAIに貼り付けるだけで、Antigravity、Claude Code、Codex、Cursor、Windsurf、OpenClaw、ChatGPTに自動導入
+- **オープンソース（MIT）・コマンド不要インストール**：1行の文章をAIに貼り付けるだけで、Antigravity、Claude Code、Codex、Windsurf、OpenClaw、ChatGPTに自動導入
 
 ⚡ 導入：**[プロンプトを貼って自動インストール](#インストール)**　📊 比較：**[Before vs. After 実測スコア](#before--after-実測ベンチマーク)**　🧩 スキル一覧：[5つのSkills](#機能)　📖 自動導入仕様：[install/INSTALL.md](install/INSTALL.md)
 
@@ -66,7 +66,7 @@ AIエージェント向けに設計された、本人の顔立ちを厳密に保
 
 ## インストール
 
-- **AIにプロンプトを貼って自動インストール（推奨・コマンド不要）**：以下の1文をAI（Antigravity、Claude Code、Codex、Cursor、Windsurf、OpenClaw、ChatGPTなど）に貼り付けるだけで自動導入されます：
+- **AIにプロンプトを貼って自動インストール（推奨・コマンド不要）**：以下の1文をAI（Antigravity、Claude Code、Codex、Windsurf、OpenClaw、ChatGPTなど）に貼り付けるだけで自動導入されます：
   ```text
   https://raw.githubusercontent.com/jhjhong/real-me-photo/main/install/INSTALL.md の手順を読み取り、real-me-photo を私の環境にグローバルインストールしてください。
   ```
@@ -74,7 +74,7 @@ AIエージェント向けに設計された、本人の顔立ちを厳密に保
   ```text
   real-me-photo（https://github.com/jhjhong/real-me-photo.git）をインストールしてください：一時フォルダに clone して `bash install/install.sh --global` を実行し、real-me-retouch、real-me-portrait、real-me-remix、real-me-couple、real-me-rescue の5つのSkillsが導入されたことを確認後、一時フォルダを削除して自然言語での使い方を教えてください。
   ```
-- **ワンライン・シェルインストーラー**：[install/install.sh](install/install.sh) を実行すると、`~/.gemini/skills`、`~/.claude/skills`、`~/.codex/skills`、`~/.cursor/skills` を自動検出します：
+- **ワンライン・シェルインストーラー**：[install/install.sh](install/install.sh) を実行すると、`~/.gemini/skills`、`~/.claude/skills`、`~/.codex/skills`、`~/.agents/skills` を自動検出します：
   ```bash
   git clone https://github.com/jhjhong/real-me-photo.git /tmp/real-me-photo && bash /tmp/real-me-photo/install/install.sh --global && rm -rf /tmp/real-me-photo
   ```

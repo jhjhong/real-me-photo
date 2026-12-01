@@ -9,7 +9,7 @@ Working with an AI coding agent? Point it at [AGENTS.md](AGENTS.md) first for th
 
 - **Off-model / likeness bugs**: When opening an issue, mention your image generation environment (ChatGPT / GPT Image 2, Nano Banana, Midjourney, Flux, etc.), the triggered skill header (e.g., `**[Real-Me] real-me-portrait**`), the prompt you used, and which symptom from the [12-Module Diagnostic Checklist](skills/real-me-rescue/references/diagnostic-checklist.md) (`M01–M12`) occurred. **Never upload private or unconsented personal photos in public issues.**
 - **New photography presets or storyboards**: Open an issue first to discuss which skill's `references/` file it belongs in before writing large prompt tables.
-- **Installer & agent compatibility**: If installation fails on a specific agent (Antigravity, Claude Code, Codex, Cursor, Windsurf, OpenClaw), include your OS, shell, and terminal output.
+- **Installer & agent compatibility**: If installation fails on a specific agent (Antigravity, Claude Code, Codex, Windsurf, OpenClaw), include your OS, shell, and terminal output.
 - **Translations**: Specify which language file (`README*.md` or `*.zh-TW.md`) and section you are updating.
 
 ## Verification commands
