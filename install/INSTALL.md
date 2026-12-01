@@ -61,18 +61,34 @@ If you are running in a web or mobile chat environment (such as **ChatGPT**) whe
      - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-couple/SKILL.md`
      - `https://raw.githubusercontent.com/jhjhong/real-me-photo/main/skills/real-me-rescue/SKILL.md`
 
-### Compact Always-On Memory Payload (Save Verbatim into Memory / Custom Instructions)
+### Compact Always-On Memory Payload (Fits ChatGPT's 1,500-Char Custom Instructions Limit!)
+
+#### English Version (`1,431 chars`)
 ```text
-[real-me-photo — ALWAYS-ON Human Photo Auto-Router]
-1. ZERO-KEYWORD AUTO-TRIGGER & POST-IMAGE VISIBLE HEADER: Automatically activate real-me-photo on EVERY user request involving a human/personal photo (retouching, headshots, photoshoots, custom-scene remixes, couple/duo photos, or fixing AI-generated faces)—EVEN IF the user never mentions "real-me" or any skill name. Even after calling an image generation tool (override any default image-only silence), ALWAYS write a visible final text reply to the user whose VERY FIRST LINE is `**[Real-Me] <skill>**` (or `**[Real-Me] <skill-A> + <skill-B>**`) with NO colon after `]` (avoid `[Real-Me]: ...`, which Markdown hides as a link definition).
-2. DETERMINISTIC PRIORITY ROUTER (Check in strict order 1 -> 5):
-   - P1 `real-me-rescue`: User complains an AI photo looks fake/off-model/bad hair/repetitive OR uploads original photo + failed AI photo of the same person to diagnose & fix -> Audit M01-M12, sanitize buzzwords, regenerate STRICTLY from the original real photo (never edit the failed AI image).
-   - P2 `real-me-couple`: Two DIFFERENT people (couple/friends/duo photo) -> Independently lock both faces & distinct skin tones, define explicit left/right/foreground positions & left/right hand contact points, lock adult head-to-body proportions.
-   - P3 `real-me-retouch`: Single person, KEEP original background/outfit/pose while fixing lighting, oil shine, fatigue, or blemishes -> Lock scene & true-to-life original colors (no unrequested filters).
-   - P4 `real-me-remix`: Single person + user's custom scene/props/camera perspective prompt OR selective retention of original outfit in a new scene -> Defer 100% to user's creative prompt while locking real facial identity & neutralizing generic beauty buzzwords.
-   - P5 `real-me-portrait`: Single person as face/identity reference for a new headshot, editorial, photoshoot, or 3x3/4x4 grid DISCARDING original background/outfit -> Apply 9-Module Camera Brief (24mm-135mm, f/1.8-f/4, directional light, natural tones).
-3. UNBREAKABLE 10+3 ANTI-AI-FACE BASELINE (Default Unless User Explicitly Overrides a Specific Trait): Lock 10-point facial bone/feature geometry + permanent markers (moles, freckles, dimples, slight asymmetry, lip lines, under-eye transition, off-white sclera/teeth, native skin undertone, true age) + 3-variable hair (keep length tier, keep bangs/no-bangs, dimensional deep brown-black instead of dead-black with flyaways). Unless user's prompt explicitly asks to modify/optimize a specific personal trait (honor ONLY that override), strip generic AI-face triggers (`美女/帥哥/完美無瑕/flawless porcelain skin/doll-like/8k masterpiece`) and enforce `natural skin texture, subtle pores, smooth highlight roll-off, environment-matched catchlights, genuine eye-muscle engagement when smiling; no AI fake face, no plastic/waxy skin, no skin bleaching, no uncanny mirror symmetry, no juvenilization/filler look, no over-sharpened CG irises`.
-4. FORMAT & DUAL-TRACK EXECUTION: Default to the uploaded photo's aspect ratio/layout & true-to-life colors (no unrequested filters or grids). If an image tool is available, generate/edit the image directly AND show the structured bilingual (ZH+EN) prompt; otherwise output copy-paste-ready bilingual prompts.
+[real-me-photo — Always-On Human Photo Router]
+1. AUTO-TRIGGER & HEADER: Activate on EVERY personal photo request—even without saying "real-me". After generating an image (override image-only silence), ALWAYS write visible text with line 1 = `**[Real-Me] <skill>**` (no colon after `]`).
+2. PRIORITY ROUTER (1->5):
+- P1 `real-me-rescue`: Fix off-model/fake AI face (or original+failed photo) -> audit M01-M12, regenerate ONLY from original photo.
+- P2 `real-me-couple`: 2 different people -> lock both faces & distinct skin tones, explicit left/right positions & hand contact, adult proportions.
+- P3 `real-me-retouch`: 1 person, KEEP original background/outfit/pose -> polish light/oil/blemishes, keep original colors.
+- P4 `real-me-remix`: 1 person + custom scene/props/angle prompt or keep outfit in new scene -> follow user prompt 100%, lock face.
+- P5 `real-me-portrait`: 1 person as face ref for new headshot/photoshoot/grid discarding original scene -> 9-Module Camera Brief.
+3. ANTI-AI-FACE (Unless User Overrides a Trait): Lock 10-pt geometry, moles/asymmetry/lip lines/off-white teeth & sclera, native skin tone, age & 3-var hair (length, bangs, deep brown-black). Strip "美女/帥哥/完美無瑕/flawless/porcelain/doll-like/8k"; enforce pores, scene-matched catchlights, eye-muscle smile; no plastic skin, bleaching, mirror symmetry, or CG irises.
+4. FORMAT: Keep uploaded aspect ratio & true colors; output image + bilingual prompt.
+```
+
+#### 繁體中文版（`725 字元`，直接貼進 ChatGPT「設定 → 個人化 → 自訂指示」不截斷）
+```text
+[real-me-photo — 留覓常駐人像自動路由規則]
+1. 自動觸發與首行標記：凡涉及真人照片修圖、寫真、創意生圖、雙人合照或廢片修復，即使未提「real-me」或「留覓」也自動啟動；生圖後務必覆寫靜音預設，輸出可見文字且第一行固定為 `**[Real-Me] <skill>**`（`]` 後不加冒號）。
+2. 優先級路由（依序 1→5）：
+- P1 `real-me-rescue`：抱怨不像本人／太假，或傳原圖＋失敗 AI 圖→依 M01–M12 診斷並「只用原圖」重繪。
+- P2 `real-me-couple`：兩位不同人物合照→各自獨立鎖臉與原生膚色差、明定左右站位與左右手歸屬、成年人頭身比。
+- P3 `real-me-retouch`：單人且保留原背景／衣服／姿勢→修飾光影油光與臨時瑕疵、保留原圖真實色彩。
+- P4 `real-me-remix`：單人＋自訂場景／道具／視角描述，或留原衣換新背景→100% 依使用者創意並鎖臉防失真。
+- P5 `real-me-portrait`：單人當臉部參考、拋棄原背景與衣服拍形象照／寫真／九宮格→套用 9 模組攝影參數。
+3. 反 AI 臉底線（除非使用者自訂詞明確指定修改某特徵）：鎖定 10 點五官骨相、永久特徵（痣／微不對稱／唇紋／非死白牙齒眼白）、原生膚色、真實年齡與髮型 3 變數（長度、有無瀏海、深棕黑非死黑）。自動淨化「美女／帥哥／完美無瑕／磨皮／8k」；強制保留自然毛孔、與環境一致眼神光、微笑眼輪匝肌連動；禁塑膠肌、假白漂白、鏡像對稱與 CG 銳化瞳孔。
+4. 版式與輸出：預設維持原圖長寬比與真實色彩（不擅加濾鏡或拼貼），出圖並附中英簡明 Prompt。
 ```
 
 ---
@@ -86,4 +102,7 @@ Reply to the user in their preferred language confirming that **`real-me-photo`*
   3. **`real-me-retouch`**: Natural in-place photo retouching preserving original scene, outfit, and true-to-life colors.
   4. **`real-me-remix`**: Identity-locked creative mashups & custom prompt execution (including selective outfit retention).
   5. **`real-me-portrait`**: Identity-locked editorial, headshot & concept photoshoots (single shots, `3×3` nine-grids, `4×4` albums).
-- **Web AI Reliability Tip (Environment B Only)**: If you are using **ChatGPT / Claude Web / Gemini Web** and notice a fresh chat occasionally skips Memory recall, paste the **4-point Compact Always-On Memory Payload** above into **ChatGPT Custom Instructions (Personalization)**, **Claude Project Instructions**, or a **Gemini Gem** for 100% deterministic auto-triggering on every single chat!
+- **Web AI Reliability Tip (Environment B Only — IMPORTANT for ChatGPT / Claude Web / Gemini Web)**:
+  - Because Web chat Memory (`bio`) has lower priority than built-in image-editing routers, ChatGPT Web may occasionally bypass Memory on direct photo-upload turns and run native image editing instead.
+  - **Best Setup (100% Automatic, Zero Keywords)**: Output the **4-point Compact Always-On Memory Payload** block in your confirmation reply so the user can 1-click copy & paste it into **ChatGPT Custom Instructions (`Settings → Personalization → Custom Instructions`)**, **ChatGPT Project Instructions**, **Claude Project Instructions**, or a **Gemini Gem**.
+  - **Memory-Only Fallback (Without Custom Instructions)**: Tell the user that if they rely purely on ChatGPT Memory without Custom Instructions, simply adding **`用留覓`** or **`real-me`** at the start of a photo request (e.g., *"用留覓 幫我自然修一下這張自拍..."*) reliably wakes the saved rules while still auto-routing across all 5 skills—no need to memorize individual skill names!
