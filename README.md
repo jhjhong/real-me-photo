@@ -104,6 +104,7 @@ real-me-photo/
 ├── LICENSE                 # MIT License
 ├── install/           # Automated agent installation runbook (INSTALL.md) & script (install.sh)
 ├── docs/benchmarks/   # Synthetic persona Before/After A/B comparison strips
+├── examples/          # Full-resolution synthetic benchmark originals & raw Before/After outputs
 └── skills/            # 5 modular AI portrait & retouching skills (real-me-*)
 ```
 
