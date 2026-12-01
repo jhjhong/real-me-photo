@@ -8,7 +8,7 @@
 
 **留覓（Real-Me Photo）**取自英文 `Real-Me` 的中文諧音，寓意在 AI 影像時代裡**「留住真我、尋覓光影」**。這是一套專為 AI Agent 打造的真實感人像修圖與寫真企劃 Skills：原圖自然美化、身分參考意象寫真、自拍結合趣味提示詞二創、雙人情侶互動精控，用日常自然語言就能直接呼叫或自由混搭。
 
-- **拒絕陌生網紅臉**：內建 10 點五官氣質錨點＋髮型 3 變數原則（長度、有無瀏海、拒絕死黑髮色），守住本人辨識度
+- **拒絕陌生 AI 網紅臉**：內建 10 點五官氣質錨點＋永久個人特徵保留（原生痣、酒窩、微不對稱、原生膚色不漂白、與環境光源一致的眼神光）＋髮型 3 變數原則＋AI 臉誘發詞淨化機制——**除非你的自訂 Prompt 明確指定要修改或優化某項個人特徵**，否則預設全程維持 Skills 的反 AI 臉檢查與真實感保護
 - **五大模組化 Skills**：依場景細分為原圖修圖、意象寫真、創意混搭、情侶合照、失真修復，自然語言直接溝通與組合
 - **雙軌自動適配輸出**：回覆首行固定顯示 `[Real-Me]: <skill>` 確認技能生效；環境有生圖工具時直接出圖並附上 Prompt，純對話環境自動輸出中英雙語結構化提示詞（適用 GPT Image 2、Nano Banana、Midjourney、Flux）
 - **開源（MIT）、零指令安裝**：把一段話貼給 AI 就能自動裝好，支援 Antigravity、Claude Code、Codex、Cursor、Windsurf、OpenClaw 與 ChatGPT
@@ -21,7 +21,7 @@
 - **意象寫真（[`real-me-portrait`](skills/real-me-portrait/SKILL.md)）**：預設隔離原圖背景與衣服，將上傳照片作為身分參考；依附使用者指定的寫真方向，並內建 9 模組自然攝影參數與可選風格配方（見 [photography-9-modules.md](skills/real-me-portrait/references/photography-9-modules.md)）
 - **創意混搭（[`real-me-remix`](skills/real-me-remix/SKILL.md)）**：上傳自拍或個人照作為身分參考，嚴格鎖定本人真實五官特徵；**不預先限制統一風格**——只要不打破本人辨識度底線，其餘場景、構圖、特殊視角比例、原圖穿搭去留與創意設定，皆 **100% 依附使用者自行添加的個人風格 Prompt**（見 [creative-props-and-vibes.md](skills/real-me-remix/references/creative-props-and-vibes.md)）
 - **雙人情侶（[`real-me-couple`](skills/real-me-couple/SKILL.md)）**：鎖定雙人真實長相不漂移；精確定義**主動方與回應方、非對稱眼神流向、左右／前後站位、左手／右手歸屬與接觸點**（托臉、背後環抱、肩後探頭、貼臉特寫），並強制**成年人頭身與肩寬比例約束**，防止手臂穿模或臉部融合（見 [duo-spatial-and-gaze.md](skills/real-me-couple/references/duo-spatial-and-gaze.md)）
-- **失真修復（[`real-me-rescue`](skills/real-me-rescue/SKILL.md)）**：當 AI 生圖出現「不像本人、殘留原圖雜亂背景、皮膚像塑膠娃娃、九宮格姿勢複讀」時，依 12 模組翻車檢查表自動診斷病因並提供重構後的修復 Prompt，若環境具備生圖工具則直接綁定「本人原始照片」重新出圖（嚴禁拿已失真的失敗圖二次修改；見 [diagnostic-checklist.md](skills/real-me-rescue/references/diagnostic-checklist.md)）
+- **失真修復（[`real-me-rescue`](skills/real-me-rescue/SKILL.md)）**：當 AI 生圖出現「不像本人、假白漂白、殘留原圖雜亂背景、皮膚像塑膠娃娃、九宮格姿勢複讀」時，依「反 AI 臉 5 維度速檢 ＋ 12 模組翻車檢查表」自動診斷病因、淨化 AI 誘發詞並提供重構後的修復 Prompt，若環境具備生圖工具則直接綁定「本人原始照片」重新出圖（嚴禁拿已失真的失敗圖二次修改；見 [diagnostic-checklist.md](skills/real-me-rescue/references/diagnostic-checklist.md)）
 - **髮型 3 變數控制**：拒絕硬套統一模板；自動跟隨原圖的 **(1) 頭髮長度體系**（短／中長／長髮）、**(2) 有無瀏海屬性**（無瀏海絕不強加厚瀏海）、**(3) 髮色寫真化**（原圖黑髮自動轉為深棕黑、黑茶色或柔和深咖色，避免純黑死黑吃掉層次）
 - **9 模組攝影方案**：將空泛審美詞轉譯為具體拍攝執行單——圖像用途、主體氣質、鏡頭焦段（`24mm–135mm`）、構圖機位、景深（`f/1.4–f/4`）、光線方向與質地、單一底片色調錨點（`Kodak Portra 400`、`Classic Chrome`、`CineStill 800T`、`Ilford HP5`）、真實感細節落點與負面限制項（見 [photography-9-modules.md](skills/real-me-portrait/references/photography-9-modules.md)）
 - **九宮格與相冊分鏡表**：支援單張連拍選片、**3×3 九宮格拼貼寫真**與 **4×4 舊 iPhone 隨手拍旅行相冊**；內建分鏡結構與動態瞬間抓拍規則，禁止 AI 重複同一種 45° 角與假笑（見 [grid-and-storyboard.md](skills/real-me-portrait/references/grid-and-storyboard.md)）

@@ -8,7 +8,7 @@
 
 **留觅（Real-Me Photo）**取自英文 `Real-Me` 的中文谐音，寓意在 AI 影像时代里**“留住真我、寻觅光影”**。这是一套专为 AI Agent 打造的真实感人像修图与写真企划 Skills：原图自然美化、身份参考意象写真、自拍结合趣味提示词二创、双人情侣互动精控，用日常自然语言就能直接调用或自由混搭。
 
-- **拒绝陌生网红脸**：内建 10 点五官气质锚点＋发型 3 变量原则（长度、有无刘海、拒绝死黑发色），守住本人辨识度
+- **拒绝陌生 AI 网红脸**：内建 10 点五官气质锚点＋永久个人特征保留（原生痣、酒窝、微不对称、原生肤色不漂白、与环境光源一致的眼神光）＋发型 3 变量原则＋AI 脸诱发词净化机制——**除非你的自定义 Prompt 明确指定要修改或优化某项个人特征**，否则默认全程维持 Skills 的反 AI 脸检查与真实感保护
 - **五大模块化 Skills**：按场景细分为原图修图、意象写真、创意混搭、情侣合照、失真修复，自然语言直接沟通与组合
 - **双轨自动适配输出**：回复首行固定显示 `[Real-Me]: <skill>` 确认技能生效；环境有生图工具时直接出图并附上 Prompt，纯对话环境自动输出中英双语结构化提示词（适用 GPT Image 2、Nano Banana、Midjourney、Flux）
 - **开源（MIT）、零命令安装**：把一段话发给 AI 就能自动装好，支持 Antigravity、Claude Code、Codex、Cursor、Windsurf、OpenClaw 与 ChatGPT
@@ -21,7 +21,7 @@
 - **意象写真（[`real-me-portrait`](skills/real-me-portrait/SKILL.md)）**：默认隔离原图背景与衣服，将上传照片作为身份参考；依附用户指定的写真方向，并内建 9 模块自然摄影参数与可选风格配方（见 [photography-9-modules.md](skills/real-me-portrait/references/photography-9-modules.md)）
 - **创意混搭（[`real-me-remix`](skills/real-me-remix/SKILL.md)）**：上传自拍或个人照作为身份参考，严格锁定本人真实五官特征；**不预先限制统一风格**——只要不打破本人辨识度底线，其余场景、构图、特殊视角比例、原图穿搭去留与创意设定，均 **100% 依附用户自行添加的个人风格 Prompt**（见 [creative-props-and-vibes.md](skills/real-me-remix/references/creative-props-and-vibes.md)）
 - **双人情侣（[`real-me-couple`](skills/real-me-couple/SKILL.md)）**：锁定双人真实长相不漂移；精确定义**主动方与回应方、非对称眼神流向、左右／前后站位、左手／右手归属与接触点**（托脸、背后环抱、肩后探头、贴脸特写），并强制**成年人头身与肩宽比例约束**，防止手臂穿模或脸部融合（见 [duo-spatial-and-gaze.md](skills/real-me-couple/references/duo-spatial-and-gaze.md)）
-- **失真修复（[`real-me-rescue`](skills/real-me-rescue/SKILL.md)）**：当 AI 生图出现“不像本人、残留原图杂乱背景、皮肤像塑料娃娃、九宫格姿势复读”时，依 12 模块翻车检查表自动诊断病因并提供重构后的修复 Prompt，若环境具备生图工具则直接绑定“本人原始照片”重新出图（严禁拿已失真的失败图二次修改；见 [diagnostic-checklist.md](skills/real-me-rescue/references/diagnostic-checklist.md)）
+- **失真修复（[`real-me-rescue`](skills/real-me-rescue/SKILL.md)）**：当 AI 生图出现“不像本人、假白漂白、残留原图杂乱背景、皮肤像塑料娃娃、九宫格姿势复读”时，依“反 AI 脸 5 维度速检 ＋ 12 模块翻车检查表”自动诊断病因、净化 AI 诱发词并提供重构后的修复 Prompt，若环境具备生图工具则直接绑定“本人原始照片”重新出图（严禁拿已失真的失败图二次修改；见 [diagnostic-checklist.md](skills/real-me-rescue/references/diagnostic-checklist.md)）
 - **发型 3 变量控制**：拒绝硬套统一模板；自动跟随原图的 **(1) 头发长度体系**（短／中长／长发）、**(2) 有无刘海属性**（无刘海绝不强加厚刘海）、**(3) 发色写真化**（原图黑发自动转为深棕黑、黑茶色或柔和深咖色，避免纯黑死黑吃掉层次）
 - **9 模块摄影方案**：将空泛审美词转译为具体拍摄执行单——图像用途、主体气质、镜头焦段（`24mm–135mm`）、构图机位、景深（`f/1.4–f/4`）、光线方向与质地、单一胶片色调锚点（`Kodak Portra 400`、`Classic Chrome`、`CineStill 800T`、`Ilford HP5`）、真实感细节落点与负面限制项（见 [photography-9-modules.md](skills/real-me-portrait/references/photography-9-modules.md)）
 - **九宫格与相册分镜表**：支持单张连拍选片、**3×3 九宫格拼贴写真**与 **4×4 旧 iPhone 随手拍旅行相册**；内建分镜结构与动态瞬间抓拍规则，禁止 AI 重复同一种 45° 角与假笑（见 [grid-and-storyboard.md](skills/real-me-portrait/references/grid-and-storyboard.md)）
