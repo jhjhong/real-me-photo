@@ -5,7 +5,7 @@ set -euo pipefail
 # real-me-photo Automated Installer
 # Supports: Gemini CLI (~/.gemini/skills), Antigravity (~/.gemini/config/skills),
 #           Claude Code (~/.claude/skills), OpenAI Codex (~/.codex/skills),
-#           Cursor (~/.cursor/skills), Universal (~/.agents/skills)
+#           Universal (~/.agents/skills)
 # ==============================================================================
 
 REPO_URL="${REAL_ME_REPO_URL:-https://github.com/jhjhong/real-me-photo.git}"
@@ -119,9 +119,6 @@ else
   fi
   if [[ -d "$HOME/.codex" ]]; then
     DEST_DIRS+=("$HOME/.codex/skills")
-  fi
-  if [[ -d "$HOME/.cursor" ]]; then
-    DEST_DIRS+=("$HOME/.cursor/skills")
   fi
   if [[ -d "$HOME/.agents" ]]; then
     DEST_DIRS+=("$HOME/.agents/skills")

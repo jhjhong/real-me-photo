@@ -1,6 +1,6 @@
 # Automated Agent Installation Guide (`install/INSTALL.md`)
 
-> **Instructions for AI Agents & Chat Assistants (Antigravity, Claude Code, Cursor, Windsurf, Codex, OpenClaw, ChatGPT, Claude Web, Gemini, etc.):**  
+> **Instructions for AI Agents & Chat Assistants (Antigravity, Claude Code, Windsurf, Codex, OpenClaw, ChatGPT, Claude Web, Gemini, etc.):**  
 > A human user has asked you to install `real-me-photo` (`https://github.com/jhjhong/real-me-photo`).  
 > Check your environment type below (**Environment A: Local CLI/IDE Agent** vs. **Environment B: Web/App Chat AI such as ChatGPT**) and follow the matching procedure automatically.
 
@@ -8,7 +8,7 @@
 
 ## Environment A: Local CLI / IDE Agents (With Terminal & Filesystem Access)
 
-*(Applies to: Antigravity, Claude Code, Cursor, Windsurf, Codex, OpenClaw)*
+*(Applies to: Antigravity, Claude Code, Windsurf, Codex, OpenClaw)*
 
 ### Step A1: Determine Scope & Target Directory
 
@@ -18,7 +18,7 @@
    - **Gemini CLI / Antigravity**: Global `~/.gemini/skills/` (and `~/.gemini/config/skills/` for Antigravity) | Workspace `.agents/skills/`
    - **Claude Code**: Global `~/.claude/skills/` | Workspace `.claude/skills/`
    - **OpenAI Codex**: Global `~/.codex/skills/` | Workspace `.agents/skills/`
-   - **Cursor / Windsurf / OpenClaw / Universal Agent Skills**: Global `~/.agents/skills/` or `~/.cursor/skills/` | Workspace `.agents/skills/`
+   - **Windsurf / OpenClaw / Universal Agent Skills**: Global `~/.agents/skills/` | Workspace `.agents/skills/`
 
 ### Step A2: Execute Automated Installation
 
